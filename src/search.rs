@@ -124,7 +124,7 @@ impl Search {
             || search.walks.is_empty()
             || search.walks.len() % 8 != 0
             || search.table.len() != 128
-            || !(1..=24).contains(&search.dp_bits)
+            || !(1..=28).contains(&search.dp_bits)
             || !search.target.valid(search.curve_b)
             || !search.generator.valid(search.curve_b)
         {
@@ -153,7 +153,7 @@ impl Search {
             rounds,
             dp_bits: self.dp_bits,
             walk_count: self.walks.len() as u32,
-            max_age: 24 * (1 << self.dp_bits),
+            max_age: (24u64 << self.dp_bits).min(u32::MAX as u64) as u32,
         };
         let start = Instant::now();
         let initial_ops = self.operations;

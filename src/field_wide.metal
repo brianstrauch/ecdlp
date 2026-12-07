@@ -1,6 +1,19 @@
 // Three native 32-bit words; the 80-bit field has a 16-bit top word.
 // Host/checkpoint encodings remain four 20-bit or four 24-bit limbs.
 struct FIELD_TYPE { uint v[3]; };
+#if FIELD_BITS == 96
+constant uint TOP_BITS = 32, TOP_MASK = 0xffffffff, FIELD_C = 17;
+constant uint DIV_BITS = 16, C_INVERSE = 0xf0f0f0f1u;
+constant FIELD_TYPE FIELD_PRIME = {{0xffffffef, 0xffffffff, 0xffffffff}};
+FIELD_TYPE unpack(STORAGE_TYPE a) {
+  return FIELD_TYPE{{a.v[0] | (a.v[1]<<24),
+    (a.v[1]>>8) | (a.v[2]<<16), (a.v[2]>>16) | (a.v[3]<<8)}};
+}
+STORAGE_TYPE pack(FIELD_TYPE a) {
+  return STORAGE_TYPE{{a.v[0]&MASK, ((a.v[0]>>24)|(a.v[1]<<8))&MASK,
+    ((a.v[1]>>16)|(a.v[2]<<16))&MASK, a.v[2]>>8}};
+}
+#else
 constant uint TOP_BITS = 16, TOP_MASK = 0xffff, FIELD_C = 65;
 constant uint DIV_BITS = 16, C_INVERSE = 0xc0fc0fc1u;
 constant FIELD_TYPE FIELD_PRIME = {{0xffffffbf, 0xffffffff, 0xffff}};
@@ -12,6 +25,7 @@ STORAGE_TYPE pack(FIELD_TYPE a) {
   return STORAGE_TYPE{{a.v[0]&MASK, ((a.v[0]>>20)|(a.v[1]<<12))&MASK,
     (a.v[1]>>8)&MASK, (a.v[1]>>28)|(a.v[2]<<4)}};
 }
+#endif
 FIELD_TYPE field_zero() { return FIELD_TYPE{{0,0,0}}; }
 FIELD_TYPE field_one() { return FIELD_TYPE{{1,0,0}}; }
 bool equal(FIELD_TYPE a, FIELD_TYPE b) {
@@ -32,7 +46,11 @@ FIELD_TYPE add(FIELD_TYPE a, FIELD_TYPE b) {
   uint t=a.v[1]+b.v[1], r1=t+carry;
   carry=uint(t<a.v[1]) | uint(r1<t);
   t=a.v[2]+b.v[2]; uint r2=t+carry;
+#if FIELD_BITS == 96
+  carry=uint(t<a.v[2]) | uint(r2<t);
+#else
   carry=r2>>16;
+#endif
   FIELD_TYPE r={{r0,r1,r2&TOP_MASK}};
   if (carry || ge(r,FIELD_PRIME)) r=raw_sub(r,FIELD_PRIME);
   return r;
@@ -56,8 +74,12 @@ FIELD_TYPE mul(FIELD_TYPE a, FIELD_TYPE b) {
     }
     words[i+3]=carry;
   }
+#if FIELD_BITS == 96
+  uint hi0=words[3], hi1=words[4], hi2=words[5];
+#else
   uint hi0=(words[2]>>16)|(words[3]<<16);
   uint hi1=(words[3]>>16)|(words[4]<<16), hi2=words[4]>>16;
+#endif
   ulong t0=ulong(words[0])+ulong(FIELD_C)*hi0;
   ulong t1=ulong(words[1])+ulong(FIELD_C)*hi1+(t0>>32);
   ulong t2=ulong(words[2]&TOP_MASK)+ulong(FIELD_C)*hi2+(t1>>32);

@@ -2,7 +2,7 @@
 name = "ecdlp"
 version = "0.1.0"
 edition = "2021"
-description = "Checkpointed Apple Metal solver for ecdlp.live prime challenges through 80 bits"
+description = "Checkpointed Apple Metal solver for ecdlp.live prime challenges through 96 bits"
 
 [features]
 default = ["curve80"]
@@ -10,6 +10,7 @@ curve36 = []
 curve52 = []
 curve64 = []
 curve80 = []
+curve96 = []
 
 [dependencies]
 metal = "0.32"

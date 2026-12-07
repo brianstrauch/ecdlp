@@ -100,7 +100,7 @@ class Runner:
 
     def discover(self):
         overview=request('/api/overview')
-        selected=[c for c in overview['curves'] if c.get('track')=='prime' and c.get('bits',999)<=80]
+        selected=[c for c in overview['curves'] if c.get('track')=='prime' and c.get('bits',999)<=96]
         unsupported=[c['id'] for c in selected if c['id'] not in CURVES]
         if unsupported: raise ValueError(f'Unknown prime curves require a solver update: {unsupported}')
         round_number=overview['beacon']['round'];date=overview['beacon']['utcDate']
@@ -123,7 +123,19 @@ class Runner:
                 challenge=read(path);curve,r,_=validate_challenge(challenge,curve_id)
                 if str(r)!=path.parent.name: raise ValueError('Challenge directory round mismatch')
                 if (curve.id,r) not in tasks and not (path.parent/'receipt.json').exists(): tasks[(curve.id,r)]=(path.parent,challenge)
-        return [tasks[k] for k in sorted(tasks,key=lambda k:(CURVES[k[0]].bits,k[1]!=round_number,k[1]))]
+        scheduled=[];long_search=False
+        # Concentrate 96-bit work on the oldest unfinished target across days.
+        # New targets are saved, but do not divide the available search time.
+        order=lambda k:(CURVES[k[0]].bits,k[1]!=round_number if CURVES[k[0]].bits<=80 else False,k[1])
+        for key in sorted(tasks,key=order):
+            directory,challenge=tasks[key]
+            if CURVES[key[0]].bits>80 and not (directory/'receipt.json').exists():
+                if long_search:
+                    self.save_status(f'{key[0]}/{key[1]}',phase='queued',reason='Waiting for the earlier 96-bit target')
+                    continue
+                long_search=True
+            scheduled.append((directory,challenge))
+        return scheduled
 
     def task(self,directory,challenge):
         curve,round_number,_=validate_challenge(challenge)
@@ -191,6 +203,9 @@ class Runner:
                     for directory,challenge in tasks:
                         if self.stop.is_set(): break
                         key=f'{challenge["curve"]["id"]}/{challenge["beacon"]["round"]}'
+                        if challenge['curve']['bits']>80 and not complete:
+                            self.save_status(key,phase='queued',reason='Smaller puzzles have priority')
+                            continue
                         try: complete=self.task(directory,challenge) and complete
                         except Exception as error:
                             failed=True;complete=False;log(f'{key}: {error}');self.save_status(key,phase='retry_pending',error=str(error))

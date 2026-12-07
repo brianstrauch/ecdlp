@@ -1,6 +1,6 @@
 #include <metal_stdlib>
 using namespace metal;
-constant uint MASK = 0xfffff;
+constant uint MASK = (1u << STORAGE_BITS) - 1u;
 constant uint BATCH = WALK_BATCH;
 struct U80 {
   uint v[4];
@@ -40,7 +40,7 @@ U80 addm(U80 a, U80 b, U80 m) {
   for (uint i = 0; i < 4; i++) {
     uint sum = a.v[i] + b.v[i] + carry;
     r.v[i] = sum & MASK;
-    carry = sum >> 20;
+    carry = sum >> STORAGE_BITS;
   }
   if (carry || ge(r, m))
     r = raw_sub(r, m);
@@ -51,7 +51,6 @@ U80 negm(U80 a, U80 m) {
 }
 #define FIELD_TYPE F80
 #define STORAGE_TYPE U80
-#define STORAGE_BITS 20
 /* FIELD32_IMPLEMENTATION */
 uint branch(F80 x) {
   uint low=x.v[0], mid=x.v[1], high=x.v[2];
@@ -71,7 +70,7 @@ Walk pack_walk(LocalWalk w) {
               w.infinity, w.found,   w.age, w.steps};
 }
 
-// Same product-tree algorithm as the validated 96-bit solver, over F80.
+// Product-tree inversion shared by all specialized fields.
 F80 group_inverse(F80 value, threadgroup F80 *products,
                   threadgroup F80 *reciprocals, uint local_id) {
   products[GROUP_SIZE + local_id] = value;
@@ -224,8 +223,7 @@ kernel void walk_batch(device Walk *states [[buffer(0)]],
       }
       w[k].steps++;
       w[k].age++;
-      uint low = pack(w[k].x).v[0]; // dp_bits <= 24; combine storage limbs.
-      low |= pack(w[k].x).v[1] << 20;
+      uint low = w[k].x.v[0]; // Native low word covers all supported DP bits.
       if (!w[k].infinity && (low & ((1u << cfg.dp_bits) - 1u)) == 0) {
         w[k].found = 1;
         w[k].age = 0;

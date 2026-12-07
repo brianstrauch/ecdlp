@@ -21,15 +21,15 @@ def launch(*args,check=True):
 def install(args):
     marker=RUNTIME/'runtime.json'
     if RUNTIME.exists() and not marker.exists(): raise RuntimeError(f'Refusing to replace an unrecognized directory: {RUNTIME}')
-    for bits in [36,52,64,80]:
+    for bits in [36,52,64,80,96]:
         binary=ROOT/f'bin/ecdlp-{bits}'
         info=json.loads(subprocess.check_output([str(binary),'info'],text=True))
-        if info['curveId']!=f'ecdlp-{bits}': raise RuntimeError('Build all four correct binaries before installing')
+        if info['curveId']!=f'ecdlp-{bits}': raise RuntimeError('Build all five correct binaries before installing')
     # Stop an earlier installation before replacing executable code; preserve its state.
     launch('bootout',f'{DOMAIN}/{LABEL}',check=False)
     for name in ['bin','scripts','logs','state']: (RUNTIME/name).mkdir(parents=True,exist_ok=True)
     os.chmod(RUNTIME,0o700);os.chmod(RUNTIME/'state',0o700)
-    files=['curves.json',*[f'bin/ecdlp-{b}' for b in [36,52,64,80]],'scripts/client.py','scripts/run.py','scripts/timing.py']
+    files=['curves.json',*[f'bin/ecdlp-{b}' for b in [36,52,64,80,96]],'scripts/client.py','scripts/run.py','scripts/timing.py']
     for name in files:
         target=RUNTIME/name;temporary=target.with_name(target.name+'.installing')
         shutil.copy2(ROOT/name,temporary);temporary.replace(target)

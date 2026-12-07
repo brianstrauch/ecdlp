@@ -12,7 +12,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cargo',default='cargo')
     parser.add_argument('--offline',action='store_true')
-    parser.add_argument('--bits',nargs='+',type=int,choices=[36,52,64,80],default=[36,52,64,80])
+    parser.add_argument('--bits',nargs='+',type=int,choices=[36,52,64,80,96],default=[36,52,64,80,96])
     args=parser.parse_args()
     (ROOT/'bin').mkdir(exist_ok=True)
     for bits in args.bits:

@@ -1,17 +1,18 @@
 # ecdlp
 
 An Apple Metal solver and daily submission runner for the **prime track** on
-[ecdlp.live](https://ecdlp.live), covering ECDLP-36, ECDLP-52, ECDLP-64 and ECDLP-80.
+[ecdlp.live](https://ecdlp.live), covering ECDLP-36, ECDLP-52, ECDLP-64, ECDLP-80
+and ECDLP-96.
 It solves on this Mac, verifies each recovered scalar independently, signs the
 site's canonical message, and submits the proof with the repository URL in its
 metadata. The configured handle is **brianstrauch**.
 
 The retained engine uses negation-map Pollard rho, native 32-bit field words,
-one walk per thread, and in-place product-tree inversion. Experimental
-arithmetic, device-state variants, deferred-coefficient benchmarks and the
-96-bit research code are excluded. Four small executables specialize the same
-source for the four fields; the 80-bit engine retains its measured production
-configuration.
+one walk per thread, and in-place product-tree inversion. Five executables
+specialize the same source for the five fields; the 80-bit engine retains its
+measured production configuration. The 96-bit path uses three full 32-bit
+field words and 24-bit checkpoint limbs. Its distinguished-point density is
+1 in 2^28 to keep long-running collision tables practical.
 
 ## Build and verify
 
@@ -24,15 +25,17 @@ python3 -m unittest discover -s tests -v
 python3 scripts/validate_gpu.py
 ```
 
-The build produces `bin/ecdlp-36`, `bin/ecdlp-52`, `bin/ecdlp-64` and
-`bin/ecdlp-80`. To use an existing offline Cargo cache, add `--offline`.
+The build produces `bin/ecdlp-36`, `bin/ecdlp-52`, `bin/ecdlp-64`,
+`bin/ecdlp-80` and `bin/ecdlp-96`. To use an existing offline Cargo cache,
+add `--offline`.
 `--cargo /path/to/cargo` selects a particular toolchain.
 
 The GPU suites compare arithmetic with BigUint, compare GPU walks with CPU
 walks, exercise exceptional points and short cycles, recover known scalars,
 and save/resume checkpoints. Python tests cover the RFC 6979 reference nonce,
 signature identity binding and canonical encoding, wrong-secret rejection,
-lost submission responses, nonce conflicts and rate limits. Completed local
+lost submission responses, nonce conflicts, rate limits, cumulative timing
+and daily queue rollover. Completed local
 validation records are in `benchmarks/`.
 
 ## Run
@@ -57,6 +60,13 @@ continues until the current work is complete, and `--watch` then waits for new
 daily targets. A single runner owns each state directory. Searches run
 sequentially and periodically yield so smaller daily puzzles and pending work
 can proceed. Saved unfinished rounds remain in the queue after midnight UTC.
+
+ECDLP-96 runs after the smaller puzzles finish, in five-minute search slices
+by default. At each boundary the runner checks for new daily work. It keeps
+working on the oldest unfinished 96-bit target across days; newer 96-bit
+targets are saved and queued until that target is solved. There is no 24-hour
+cutoff or guarantee of finishing within a day. Checkpoint/resume,
+compute-time reporting, signing and automatic submission also cover ECDLP-96.
 
 The runner prevents idle system sleep while a search is active. It releases
 that assertion when the solver exits; the display may sleep normally.

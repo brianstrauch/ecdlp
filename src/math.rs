@@ -1,19 +1,22 @@
 use serde::{Deserialize, Serialize};
 
 include!(concat!(env!("OUT_DIR"), "/params.rs"));
-const MASK40: u128 = (1 << 40) - 1;
-const MASK80: u128 = (1 << 80) - 1;
+const HALF_BITS: u32 = BITS / 2;
+const HALF_MASK: u128 = (1 << HALF_BITS) - 1;
+const FIELD_MASK: u128 = (1 << BITS) - 1;
+const FIELD_C: u128 = (1 << BITS) - P;
+pub const STORAGE_BITS: u32 = if BITS == 96 { 24 } else { 20 };
 
-// Split into 40-bit halves so every intermediate fits in u128.
+// Split into 40- or 48-bit halves so every intermediate fits in u128.
 pub fn mul(a: u128, b: u128) -> u128 {
     if BITS <= 64 {
         return (a * b) % P;
     }
-    let cross = (a & MASK40) * (b >> 40) + (a >> 40) * (b & MASK40);
-    let low = (a & MASK40) * (b & MASK40) + ((cross & MASK40) << 40);
-    let high = (a >> 40) * (b >> 40) + (cross >> 40) + (low >> 80);
-    let folded = (low & MASK80) + high * 65;
-    let reduced = (folded & MASK80) + (folded >> 80) * 65;
+    let cross = (a & HALF_MASK) * (b >> HALF_BITS) + (a >> HALF_BITS) * (b & HALF_MASK);
+    let low = (a & HALF_MASK) * (b & HALF_MASK) + ((cross & HALF_MASK) << HALF_BITS);
+    let high = (a >> HALF_BITS) * (b >> HALF_BITS) + (cross >> HALF_BITS) + (low >> BITS);
+    let folded = (low & FIELD_MASK) + high * FIELD_C;
+    let reduced = (folded & FIELD_MASK) + (folded >> BITS) * FIELD_C;
     if reduced >= P {
         reduced - P
     } else {
@@ -126,11 +129,12 @@ impl Point {
 
 #[repr(C)]
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq, Serialize, Deserialize)]
+// Retain the legacy type/layout: four 20-bit limbs, or 24-bit limbs for 96 bits.
 pub struct U80(pub [u32; 4]);
 impl From<u128> for U80 {
     fn from(value: u128) -> Self {
         Self(std::array::from_fn(|i| {
-            ((value >> (20 * i)) & 0xfffff) as u32
+            ((value >> (STORAGE_BITS as usize * i)) & ((1 << STORAGE_BITS) - 1)) as u32
         }))
     }
 }
@@ -139,7 +143,7 @@ impl U80 {
         self.0
             .iter()
             .rev()
-            .fold(0, |v, &limb| (v << 20) | limb as u128)
+            .fold(0, |v, &limb| (v << STORAGE_BITS) | limb as u128)
     }
 }
 #[repr(C)]

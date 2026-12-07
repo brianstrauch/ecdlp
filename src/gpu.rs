@@ -31,13 +31,14 @@ impl Gpu {
     pub fn new() -> Result<Self, String> {
         let device = Device::system_default().ok_or("No Metal GPU available")?;
         let options = CompileOptions::new();
-        let field = if BITS == 80 {
-            include_str!("field80.metal")
+        let field = if BITS >= 80 {
+            include_str!("field_wide.metal")
         } else {
             include_str!("field_small.metal")
         };
         let mut prefix = format!(
-            "#define WALK_BATCH 1\n#define GROUP_SIZE {GROUP}\n#define FIELD_BITS {BITS}\n"
+            "#define WALK_BATCH 1\n#define GROUP_SIZE {GROUP}\n#define FIELD_BITS {BITS}\n#define STORAGE_BITS {}\n",
+            crate::math::STORAGE_BITS
         );
         if BITS <= 64 {
             let c = ((1u128 << BITS) - P) as u32;

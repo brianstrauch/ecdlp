@@ -2,7 +2,7 @@ use std::{env, fs, path::Path};
 
 fn main() {
     println!("cargo:rerun-if-changed=curves.json");
-    let selected: Vec<u32> = [36, 52, 64, 80]
+    let selected: Vec<u32> = [36, 52, 64, 80, 96]
         .into_iter()
         .filter(|bits| env::var_os(format!("CARGO_FEATURE_CURVE{bits}")).is_some())
         .collect();

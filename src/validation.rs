@@ -84,9 +84,10 @@ pub fn run(gpu: &Gpu) -> Result<(), String> {
     }
     // Native 32-bit word boundaries, including simultaneous carries/borrows.
     let mut native_boundaries = Vec::new();
+    let top_bits = if BITS == 96 { 32 } else { 16 };
     for low in [0, 1, (1u128 << 32) - 2, (1u128 << 32) - 1] {
         for middle in [0, 1, (1u128 << 32) - 2, (1u128 << 32) - 1] {
-            for high in [0, 1, (1u128 << 16) - 2, (1u128 << 16) - 1] {
+            for high in [0, 1, (1u128 << top_bits) - 2, (1u128 << top_bits) - 1] {
                 let value = low + (middle << 32) + (high << 64);
                 if value < P {
                     native_boundaries.push(value);
@@ -159,13 +160,16 @@ pub fn run(gpu: &Gpu) -> Result<(), String> {
             assert_eq!(scalar_mul(a, scalar_inv(a, N).unwrap(), N), 1);
         }
     }
-    let target = G.times(0x7f82a611aacc99491234);
+    let secret = if BITS == 96 { 0x7f82a611aacc994912341234 } else { 0x7f82a611aacc99491234 } % N;
+    let target = G.times(secret);
     let mut search = Search::new("test".into(), target, G, N, CURVE_B, 256, 24, 99);
     check_walks(gpu, &mut search)?;
 
     check_cycles(gpu, target)?;
+    if BITS == 96 {
+        check_long_search_limits(gpu)?;
+    }
 
-    let secret = 0x7f82a611aacc99491234 % N;
     let a = rng.scalar(N);
     let b = rng.scalar(N);
     let old = Walk::new(G.times(a).plus(target.times(b)), a, b);
@@ -173,24 +177,24 @@ pub fn run(gpu: &Gpu) -> Result<(), String> {
     assert_eq!(search.collision(old, new), Some(secret));
     println!("PASS: full-width scalar recovery from a known collision");
 
-    let (generator, order) = if BITS == 80 { small_subgroup() } else { (G, N) };
-    let secret = 1789213;
+    let (generator, order) = if BITS >= 80 { small_subgroup() } else { (G, N) };
+    let secret = 1789213 % order;
     let target = generator.times(secret);
     let mut toy = Search::new(
-        "80-bit-field subgroup test".into(),
+        format!("{BITS}-bit-field subgroup test"),
         target,
         generator,
         order,
-        if BITS == 80 { 0 } else { CURVE_B },
-        if BITS == 80 { 256 } else { WALKERS },
-        if BITS == 80 { 4 } else { DP_BITS },
+        if BITS >= 80 { 0 } else { CURVE_B },
+        if BITS >= 80 { 256 } else { WALKERS },
+        if BITS >= 80 { 4 } else { DP_BITS },
         13,
     );
     let result = toy.run(gpu, 120.0, 256, None, 1_000_000, &AtomicBool::new(false))?;
     assert_eq!(result, Some(secret), "End-to-end search");
     // Save and load a real state, including its collision table.
     let file = std::env::temp_dir().join(format!(
-        "ecdlp80-validation-{}.checkpoint",
+        "ecdlp{BITS}-validation-{}.checkpoint",
         std::process::id()
     ));
     toy.save(&file)?;
@@ -208,10 +212,43 @@ pub fn run(gpu: &Gpu) -> Result<(), String> {
     Ok(())
 }
 
+fn check_long_search_limits(gpu: &Gpu) -> Result<(), String> {
+    // All these x coordinates look distinguished if only the low 24 bits
+    // are checked. Verify the full 28-bit predicate and the u32 age ceiling.
+    for low in [1u128 << 24, 1 << 27, 1 << 28] {
+        let point = (0..1000u128).find_map(|high| {
+            let x = low + (high << 32);
+            let rhs = add(sub(mul(mul(x, x), x), mul(3, x), P), CURVE_B, P);
+            let y = pow(rhs, (P + 1) / 4);
+            let point = Point { x, y, infinity: false };
+            point.valid(CURVE_B).then_some(point)
+        }).expect("test point");
+        let table = gpu.buffer(&vec![Walk::new(point, 0, 0); 128]);
+        for age in [0, u32::MAX - 1] {
+            let mut walk = Walk::new(Point::ZERO, 0, 0);
+            walk.age = age;
+            let states = gpu.buffer(&[walk]);
+            let cycles = gpu.buffer(&[CycleState::default()]);
+            let cfg = Config {
+                order: N.into(), rounds: 1, dp_bits: 28,
+                walk_count: 1, max_age: u32::MAX,
+            };
+            gpu.step(&states, &table, cfg, &cycles)?;
+            let actual = gpu.read::<Walk>(&states, 1)[0];
+            let distinguished = point.x & ((1 << 28) - 1) == 0;
+            assert_eq!(actual.found, if distinguished { 1 } else if age == 0 { 0 } else { 2 });
+            assert_eq!(actual.age, if distinguished { 0 } else { age + 1 });
+            assert_eq!(actual.steps, 1);
+        }
+    }
+    println!("PASS: 28-bit distinguished points and saturated age limits");
+    Ok(())
+}
+
 pub(crate) fn small_subgroup() -> (Point, u128) {
-    // Over this same 80-bit field, y^2=x^3-3x has p+1 points (p=3 mod 4).
+    // Over these fields, y^2=x^3-3x has p+1 points (p=3 mod 4).
     // A small prime subgroup makes an actual full search practical in a test.
-    let order = 616318177u128;
+    let order = if BITS == 96 { 178481u128 } else { 616318177u128 };
     assert_eq!((P + 1) % order, 0);
     let mut generator = Point::ZERO;
     for x in 1..100u128 {

@@ -9,7 +9,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 def main():
     records=[]
-    for bits in [36,52,64,80]:
+    for bits in [36,52,64,80,96]:
         binary=ROOT/f'bin/ecdlp-{bits}'
         print('Validating',bits,flush=True)
         start=time.monotonic()
