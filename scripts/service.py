@@ -29,7 +29,7 @@ def install(args):
     launch('bootout',f'{DOMAIN}/{LABEL}',check=False)
     for name in ['bin','scripts','logs','state']: (RUNTIME/name).mkdir(parents=True,exist_ok=True)
     os.chmod(RUNTIME,0o700);os.chmod(RUNTIME/'state',0o700)
-    files=['curves.json',*[f'bin/ecdlp-{b}' for b in [36,52,64,80]],'scripts/client.py','scripts/run.py']
+    files=['curves.json',*[f'bin/ecdlp-{b}' for b in [36,52,64,80]],'scripts/client.py','scripts/run.py','scripts/timing.py']
     for name in files:
         target=RUNTIME/name;temporary=target.with_name(target.name+'.installing')
         shutil.copy2(ROOT/name,temporary);temporary.replace(target)

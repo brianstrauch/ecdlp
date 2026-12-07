@@ -9,6 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from client import (CURVES,HANDLE,REPOSITORY,ApiError,atomic_json,canonical,make_payload,
                     nonces,sign,validate_challenge,validate_solution,verify)
 from run import publish
+from timing import begin_worker_timing,finish_worker_timing
 
 ROUND=34599412
 
@@ -27,7 +28,8 @@ def bundle(payload,proof_id=123):
             'curve':{'id':payload['curve_id'],'derivedPublicKey':{'compressedHex':payload['public_key_hex']}},
             'proof':{'id':proof_id,'curveId':payload['curve_id'],'handle':payload['handle'],
                      'canonicalMessage':canonical(payload['curve_id'],payload['round'],payload['handle']).decode(),
-                     'signatureHex':payload['signature_hex'],'clientMeta':payload['client_meta']}}
+                     'signatureHex':payload['signature_hex'],'clientMeta':payload['client_meta'],
+                     'computeMsSelfReported':payload.get('compute_ms')}}
 
 class ClientTests(unittest.TestCase):
     def test_rfc6979_p256_known_nonce(self):
@@ -83,10 +85,15 @@ class ClientTests(unittest.TestCase):
             return bundle(accepted)
         with tempfile.TemporaryDirectory() as tmp:
             directory=Path(tmp)
+            begin_worker_timing(directory);finish_worker_timing(directory,1.2345)
             with self.assertRaises(TimeoutError): publish(directory,challenge,result,HANDLE,REPOSITORY,api)
             self.assertTrue((directory/'submission.json').exists())
+            self.assertEqual(accepted['compute_ms'],1235)
+            # Later local accounting cannot change an already signed/saved request.
+            begin_worker_timing(directory);finish_worker_timing(directory,10)
             receipt=publish(directory,challenge,result,HANDLE,REPOSITORY,api)
             self.assertEqual(receipt['proof_url'],'https://ecdlp.live/proof/123')
+            self.assertEqual(receipt['proof']['computeMsSelfReported'],1235)
             self.assertTrue((directory/'receipt.json').exists())
             # A saved acceptance fetches the proof without another POST.
             before=len([p for _,p in calls if p is not None])
@@ -98,11 +105,53 @@ class ClientTests(unittest.TestCase):
         def api(path,payload=None): raise ApiError(409,{'code':'reused_nonce','existingId':999})
         with tempfile.TemporaryDirectory() as tmp:
             directory=Path(tmp)
+            begin_worker_timing(directory);finish_worker_timing(directory,2.5)
             first=make_payload(challenge,result)
             with self.assertRaises(RuntimeError): publish(directory,challenge,result,HANDLE,REPOSITORY,api)
             saved=json.loads((directory/'submission.json').read_text())
             self.assertEqual(saved['attempt'],1)
             self.assertNotEqual(first['signature_hex'],saved['payload']['signature_hex'])
+            self.assertEqual(saved['payload']['compute_ms'],2500)
+
+    def test_success_reports_time_and_verifies_public_bundle(self):
+        challenge,result=fixture();accepted={}
+        def api(path,payload=None):
+            if payload is not None:
+                accepted.update(payload)
+                return {'ok':True,'submission':{
+                    'id':123,'curveId':payload['curve_id'],'round':payload['round'],
+                    'handle':payload['handle'],'signatureHex':payload['signature_hex'],
+                    'publicKeyHex':payload['public_key_hex'],'computeMs':payload['compute_ms']}}
+            return bundle(accepted)
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            begin_worker_timing(directory);finish_worker_timing(directory,2.75)
+            receipt=publish(directory,challenge,result,HANDLE,REPOSITORY,api)
+            self.assertEqual(accepted['compute_ms'],2750)
+            self.assertEqual(receipt['proof']['computeMsSelfReported'],2750)
+
+    def test_reject_public_bundle_with_wrong_compute_time(self):
+        challenge,result=fixture();accepted={}
+        def api(path,payload=None):
+            if payload is not None:
+                accepted.update(payload)
+                raise ApiError(409,{'existingId':123})
+            proof=bundle(accepted);proof['proof']['computeMsSelfReported']=None
+            return proof
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            begin_worker_timing(directory);finish_worker_timing(directory,1)
+            with self.assertRaisesRegex(ValueError,'compute time mismatch'):
+                publish(directory,challenge,result,HANDLE,REPOSITORY,api)
+            self.assertFalse((directory/'receipt.json').exists())
+
+    def test_compute_time_api_limits(self):
+        challenge,result=fixture()
+        for value in [-1,True,1.5,float('nan'),31_536_000_001]:
+            with self.subTest(value=value),self.assertRaises(ValueError):
+                make_payload(challenge,result,compute_ms=value)
+        for value in [0,31_536_000_000]:
+            self.assertEqual(make_payload(challenge,result,compute_ms=value)['compute_ms'],value)
 
     def test_reject_unrelated_duplicate_proof(self):
         challenge,result=fixture();payload=make_payload(challenge,result)

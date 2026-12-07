@@ -114,8 +114,17 @@ description. A lost HTTP response is reconciled with the site's accepted proof
 before a receipt is recorded. Retries reuse the saved payload; an explicitly
 rejected nonce commitment produces a fresh deterministic candidate. Network
 and rate-limit failures back off without repeating a completed search.
-Public submissions omit `compute_ms`: resumed historical work does not have a
-complete comparable process-time record. Local timing records remain available.
+Public submissions report `compute_ms` as cumulative solver process wall time
+in integer milliseconds, including shader compilation, initialization,
+checkpoint loading/saving, search, and the solver's scalar verification across
+all timed invocations. Pauses between runs, queue time, HTTP requests and
+signature submission are excluded. The value is frozen with the first saved
+submission and retained across network and nonce-conflict retries.
+
+An active timing marker is written before each worker starts. If a worker or
+runner is killed before its duration is saved, or an imported checkpoint has
+untimed historical work, the incomplete sum is not reported as a full compute
+time. Already accepted proofs cannot be amended through the public API.
 
 Targets are fetched over HTTPS and checked for curve membership, subgroup
 membership and identity consistency. The runner does not independently

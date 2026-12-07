@@ -148,7 +148,10 @@ def make_payload(challenge,result,handle=HANDLE,repo=REPOSITORY,attempt=0,comput
     if not repo.startswith('https://github.com/') or len(meta)>140: raise ValueError('Invalid repository metadata')
     payload=dict(curve_id=curve.id,round=round_number,handle=handle,signature_hex=signature,
                  public_key_hex=curve.compressed(q),client_meta=meta)
-    if compute_ms is not None: payload['compute_ms']=compute_ms
+    if compute_ms is not None:
+        if type(compute_ms) is not int or not 0<=compute_ms<=31_536_000_000:
+            raise ValueError('compute_ms must be integer milliseconds in the API range')
+        payload['compute_ms']=compute_ms
     return payload
 
 def atomic_json(path,value):

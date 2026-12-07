@@ -14,6 +14,7 @@ import time
 
 from client import (API,ROOT,CURVES,HANDLE,REPOSITORY,ApiError,atomic_json,canonical,
                     make_payload,request,validate_challenge,validate_proof,validate_solution)
+from timing import begin_worker_timing,finish_worker_timing,compute_milliseconds
 
 def now(): return datetime.now(timezone.utc).isoformat()
 def log(message): print(f'{now()} {message}',flush=True)
@@ -27,11 +28,13 @@ def proof_entry(bundle):
         raise ValueError('Proof bundle identity mismatch')
     return entry
 
-def accept_proof(directory,challenge,proof_id,handle,repo,api=request):
+def accept_proof(directory,challenge,proof_id,handle,repo,api=request,compute_ms=None):
     if type(proof_id) is not int or proof_id<=0: raise ValueError('Invalid accepted proof ID')
     bundle=api(f'/api/proof/{proof_id}/bundle')
     entry=proof_entry(bundle)
     if validate_proof(challenge,entry,handle,repo)!=proof_id: raise ValueError('Proof ID mismatch')
+    if compute_ms is not None and entry.get('computeMsSelfReported')!=compute_ms:
+        raise ValueError('Accepted proof compute time mismatch')
     receipt={'proof':entry,'proof_url':f'{API}/proof/{proof_id}','checked_at':now()}
     atomic_json(directory/'receipt.json',receipt)
     return receipt
@@ -42,13 +45,17 @@ def publish(directory,challenge,result,handle,repo,api=request):
     path=directory/'submission.json'
     if path.exists():
         pending=read(path)
-        expected=make_payload(challenge,result,handle,repo,pending['attempt'])
+        expected=make_payload(challenge,result,handle,repo,pending['attempt'],
+                              compute_ms=pending['payload'].get('compute_ms'))
         if pending['payload']!=expected: raise ValueError('Saved submission does not match this solution/configuration')
     else:
-        pending={'attempt':0,'created_at':now(),'payload':make_payload(challenge,result,handle,repo)}
+        pending={'attempt':0,'created_at':now(),
+                 'payload':make_payload(challenge,result,handle,repo,
+                                        compute_ms=compute_milliseconds(directory,result))}
         atomic_json(path,pending)
     if pending.get('accepted_id'):
-        return accept_proof(directory,challenge,pending['accepted_id'],handle,repo,api)
+        return accept_proof(directory,challenge,pending['accepted_id'],handle,repo,api,
+                            compute_ms=pending['payload'].get('compute_ms'))
     try:
         reply=api('/api/submissions',pending['payload'])
         if reply.get('ok') is not True: raise ValueError('Submission response did not confirm acceptance')
@@ -56,12 +63,15 @@ def publish(directory,challenge,result,handle,repo,api=request):
         payload=pending['payload']
         if any(accepted.get(k)!=v for k,v in [('curveId',payload['curve_id']),('round',payload['round']),('handle',handle),('signatureHex',payload['signature_hex']),('publicKeyHex',payload['public_key_hex'])]):
             raise ValueError('Submission response identity mismatch')
+        if 'compute_ms' in payload and accepted.get('computeMs')!=payload['compute_ms']:
+            raise ValueError('Submission response compute time mismatch')
         pending['accepted_id']=accepted['id']
         pending['response']=reply
     except ApiError as error:
         if error.status==409 and error.body.get('code')=='reused_nonce':
+            compute_ms=pending['payload'].get('compute_ms')
             pending={'attempt':pending['attempt']+1,'created_at':now()}
-            pending['payload']=make_payload(challenge,result,handle,repo,pending['attempt'])
+            pending['payload']=make_payload(challenge,result,handle,repo,pending['attempt'],compute_ms=compute_ms)
             atomic_json(path,pending)
             raise RuntimeError('Nonce commitment already used; a fresh deterministic candidate was saved for retry') from error
         if error.status==409 and type(error.body.get('existingId')) is int:
@@ -69,7 +79,8 @@ def publish(directory,challenge,result,handle,repo,api=request):
         else: raise
     # Persist acceptance before the subsequent fetch, which may itself fail.
     atomic_json(path,pending)
-    return accept_proof(directory,challenge,pending['accepted_id'],handle,repo,api)
+    return accept_proof(directory,challenge,pending['accepted_id'],handle,repo,api,
+                        compute_ms=pending['payload'].get('compute_ms'))
 
 class Runner:
     def __init__(self,args):
@@ -136,27 +147,29 @@ class Runner:
                   '--checkpoint',str(checkpoint),'--output',str(result_path),'--seconds',str(self.args.slice_seconds)]
             if checkpoint.exists(): args+=['--resume',str(checkpoint)]
             self.save_status(key,phase='solving',started_at=now());log(f'Searching {key}')
+            begin_worker_timing(directory)
             start=time.monotonic()
-            with (directory/'solver.log').open('a') as stream:
-                self.child=subprocess.Popen(args,stdout=stream,stderr=stream)
-                awake=subprocess.Popen(['/usr/bin/caffeinate','-i','-w',str(self.child.pid)]) if sys.platform=='darwin' else None
-                try: code=self.child.wait()
-                finally:
-                    if awake is not None:
-                        try: awake.wait(timeout=2)
-                        except subprocess.TimeoutExpired: awake.terminate();awake.wait(timeout=5)
-                self.child=None
-            timing_path=directory/'worker-timing.json'
-            timing=read(timing_path) if timing_path.exists() else {'completed_process_seconds':0.0,'invocations':0}
-            timing['completed_process_seconds']+=time.monotonic()-start;timing['invocations']+=1
-            atomic_json(timing_path,timing)
+            awake=None;observed=False
+            try:
+                with (directory/'solver.log').open('a') as stream:
+                    self.child=subprocess.Popen(args,stdout=stream,stderr=stream)
+                    awake=subprocess.Popen(['/usr/bin/caffeinate','-i','-w',str(self.child.pid)]) if sys.platform=='darwin' else None
+                    code=self.child.wait();observed=True
+                    self.child=None
+            finally:
+                elapsed=time.monotonic()-start
+                finish_worker_timing(directory,elapsed,completed=observed)
+                if awake is not None:
+                    try: awake.wait(timeout=2)
+                    except subprocess.TimeoutExpired: awake.terminate();awake.wait(timeout=5)
             if code: raise RuntimeError(f'{curve.id} solver exited {code}; see {directory}/solver.log')
             if self.stop.is_set(): self.save_status(key,phase='checkpointed');return False
             if not result_path.exists(): self.save_status(key,phase='checkpointed');return False
         result=read(result_path);validate_solution(challenge,result)
-        self.save_status(key,phase='solved');log(f'Independently verified {key}')
+        compute_ms=compute_milliseconds(directory,result)
+        self.save_status(key,phase='solved',compute_ms=compute_ms);log(f'Independently verified {key}; compute_ms={compute_ms}')
         if not self.args.submit:
-            atomic_json(directory/'prepared-submission.json',make_payload(challenge,result,self.args.handle,self.args.repo))
+            atomic_json(directory/'prepared-submission.json',make_payload(challenge,result,self.args.handle,self.args.repo,compute_ms=compute_ms))
             self.save_status(key,phase='solved_pending_submission');return True
         receipt=publish(directory,challenge,result,self.args.handle,self.args.repo)
         log(f'Accepted {key}: {receipt["proof_url"]}')
