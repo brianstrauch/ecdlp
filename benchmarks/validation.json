@@ -1,34 +1,34 @@
 [
   {
     "bits": 36,
-    "seconds": 0.650603584,
+    "seconds": 0.501707333,
     "exit_code": 0,
     "stdout": "PASS: 8660 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
     "stderr": "GPU: Apple M5; group 256; shared bytes 6144\n",
-    "binary_sha256": "4a13efd1507b57d09e3a184e3a24cb42d64bc229fbb059da1fcc78f9d39ab439"
+    "binary_sha256": "d8591ade8424d2d9047804e21a4f55de7268ade87813188c00f12f86984d218d"
   },
   {
     "bits": 52,
-    "seconds": 1.831983542,
+    "seconds": 1.657249083,
     "exit_code": 0,
     "stdout": "PASS: 8784 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
     "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n",
-    "binary_sha256": "02b96f556b78a7faec278ec2768e6af6ac89e1b06e0ccc5e337ebf9b711cc799"
+    "binary_sha256": "369d01543231ec4ac2bd818d61539589b9aa4fd7c577769961b2e08d8791f7d2"
   },
   {
     "bits": 64,
-    "seconds": 16.240608166999998,
+    "seconds": 16.161530792,
     "exit_code": 0,
     "stdout": "PASS: 10068 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
-    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n10.0s  9591941519 steps  958.45 M steps/s  35642 distinguished points\n",
-    "binary_sha256": "b9d7496d5e19b145c82f71daaf48df1b24cebb3b075cb817f87af4fa7f5ae74d"
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n10.0s  9550019551 steps  954.47 M steps/s  35479 distinguished points\n",
+    "binary_sha256": "d70b5251f93b0904d3a87cadd3dc056f9aebe1542997b5769936b7838144500b"
   },
   {
     "bits": 80,
-    "seconds": 1.3511585000000004,
+    "seconds": 1.3426902500000004,
     "exit_code": 0,
     "stdout": "PASS: 16600 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
     "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n",
-    "binary_sha256": "7c186af114f9559bfb5de171b70a9217ce79b84363d01358f0b8172cd9ac16a4"
+    "binary_sha256": "6750d38e7389f3e61a9d3c09b88a63126fa16a8cd95c1a74443c36a2ab2cf286"
   }
 ]

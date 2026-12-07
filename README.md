@@ -98,7 +98,9 @@ State, solved scalars, checkpoints and binaries are ignored by Git. The service
 keeps runtime state private to the user. Existing version-2 80-bit checkpoints
 remain compatible, and searches validate the curve, target and daily round
 before resuming. Cycle windows restart on resume while the saved scalar
-equations remain valid.
+equations remain valid. Importing a checkpoint with fewer walkers expands it
+to the selected configuration while retaining all existing walkers, points,
+scalar equations and completed-step counters.
 
 The signature is fixed-width P1363 ECDSA-SHA256, uses RFC 6979 nonces and low-s
 canonicalization, and binds this exact message:

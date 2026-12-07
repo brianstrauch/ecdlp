@@ -78,6 +78,13 @@ impl Search {
         let walk = self.fresh_unfolded();
         canonical_walk(walk, self.order)
     }
+    /// Add walkers without changing existing scalar equations or saved points.
+    pub fn ensure_walkers(&mut self, count: usize) {
+        while self.walks.len() < count {
+            let walk = self.fresh();
+            self.walks.push(walk);
+        }
+    }
     // Addition-table entries retain both signs; walker states are canonical.
     fn fresh_unfolded(&mut self) -> Walk {
         loop {
@@ -239,5 +246,40 @@ impl Search {
             self.save(path)?;
         }
         Ok(None)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn expanding_a_checkpoint_preserves_its_existing_equations() {
+        let target = G.times(1234567);
+        let mut search = Search::new("migration".into(), target, G, N, CURVE_B, 8, 8, 99);
+        let first = search.walks[0];
+        search
+            .points
+            .insert((first.x.value(), first.y.value()), first);
+        search.operations = 123456;
+        search.elapsed = 7.5;
+        let old_walks = bincode::serialize(&search.walks).unwrap();
+        let old_table = bincode::serialize(&search.table).unwrap();
+        search.ensure_walkers(32);
+        assert_eq!(search.walks.len(), 32);
+        assert_eq!(old_walks, bincode::serialize(&search.walks[..8]).unwrap());
+        assert_eq!(old_table, bincode::serialize(&search.table).unwrap());
+        assert_eq!(search.points.len(), 1);
+        assert_eq!((search.operations, search.elapsed), (123456, 7.5));
+        for walk in &search.walks {
+            assert_eq!(
+                walk.point(),
+                G.times(walk.a.value()).plus(target.times(walk.b.value()))
+            );
+        }
+        let serialized = bincode::serialize(&search).unwrap();
+        let mut restored: Search = bincode::deserialize(&serialized).unwrap();
+        restored.ensure_walkers(16);
+        assert_eq!(serialized, bincode::serialize(&restored).unwrap());
     }
 }

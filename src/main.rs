@@ -182,6 +182,10 @@ fn run() -> Result<(), String> {
             let recovered = if retained.is_some() {
                 retained
             } else {
+                if search.walks.len() < WALKERS {
+                    eprintln!("Expanding {} saved walkers to {WALKERS}; existing points and equations are retained", search.walks.len());
+                    search.ensure_walkers(WALKERS);
+                }
                 search.run(&gpu, seconds, 256, Some(&checkpoint), max_points, &stop)?
             };
             if let Some(scalar) = recovered {
