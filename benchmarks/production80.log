@@ -1,0 +1,5 @@
+GPU: Apple M5; group 1024; shared bytes 24576
+10.0s  6609418882 steps  660.37 M steps/s  6152 distinguished points
+Run: 6609418882 steps in 10.009s (660.37 M steps/s)
+GPU execution: 9.534s of 10.009s total
+Negation diagnostics: Diagnostics { cycle_escapes: 24962333, age_restarts: 0, fruitless: 30, distinguished_hits: 6182 }

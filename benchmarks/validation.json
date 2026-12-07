@@ -1,0 +1,34 @@
+[
+  {
+    "bits": 36,
+    "seconds": 0.650603584,
+    "exit_code": 0,
+    "stdout": "PASS: 8660 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
+    "stderr": "GPU: Apple M5; group 256; shared bytes 6144\n",
+    "binary_sha256": "4a13efd1507b57d09e3a184e3a24cb42d64bc229fbb059da1fcc78f9d39ab439"
+  },
+  {
+    "bits": 52,
+    "seconds": 1.831983542,
+    "exit_code": 0,
+    "stdout": "PASS: 8784 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n",
+    "binary_sha256": "02b96f556b78a7faec278ec2768e6af6ac89e1b06e0ccc5e337ebf9b711cc799"
+  },
+  {
+    "bits": 64,
+    "seconds": 16.240608166999998,
+    "exit_code": 0,
+    "stdout": "PASS: 10068 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n10.0s  9591941519 steps  958.45 M steps/s  35642 distinguished points\n",
+    "binary_sha256": "b9d7496d5e19b145c82f71daaf48df1b24cebb3b075cb817f87af4fa7f5ae74d"
+  },
+  {
+    "bits": 80,
+    "seconds": 1.3511585000000004,
+    "exit_code": 0,
+    "stdout": "PASS: 16600 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n",
+    "binary_sha256": "7c186af114f9559bfb5de171b70a9217ce79b84363d01358f0b8172cd9ac16a4"
+  }
+]

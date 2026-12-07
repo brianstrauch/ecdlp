@@ -1,0 +1,29 @@
+{
+  "device": "Apple M5",
+  "date": "2026-12-07",
+  "comparison": "Two 20-second candidate measurements bracketed by two controls; sequential A-B-B-A",
+  "control_msteps": [
+    528.46,
+    530.15
+  ],
+  "optimized_msteps": [
+    655.84,
+    654.87
+  ],
+  "gain": 1.2381424698425292,
+  "walkers": 32768,
+  "batch": 1,
+  "group": 1024,
+  "dp_bits": 20,
+  "rounds": 256,
+  "consolidated_binary_smoke": {
+    "curveId": "ecdlp-80",
+    "initializationSeconds": 8.146510625,
+    "invocationWallSeconds": 18.189232167,
+    "millionStepsPerSecond": 660.3655432100953,
+    "operations": 6609418882,
+    "scope": "Bounded known-target benchmark, not an actual challenge solve",
+    "searchSeconds": 10.008727666
+  },
+  "scope": "Known-target bounded throughput; no actual challenge solution or guaranteed runtime claim"
+}

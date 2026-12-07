@@ -1,0 +1,6 @@
+{
+  "ecdlp-36": {"bits":36,"p":"ffffffffb","n":"ffff911cb","b":"21","gx":"2","gy":"3f3f2025c","group":256,"walkers":256,"dp_bits":8},
+  "ecdlp-52": {"bits":52,"p":"fffffffffff53","n":"ffffff93b7551","b":"7c","gx":"2","gy":"baa6a51ea47ae","group":1024,"walkers":8192,"dp_bits":14},
+  "ecdlp-64": {"bits":64,"p":"ffffffffffffff43","n":"fffffffff4110c1d","b":"93","gx":"4","gy":"c8ff979844ad4580","group":1024,"walkers":32768,"dp_bits":18},
+  "ecdlp-80": {"bits":80,"p":"ffffffffffffffffffbf","n":"fffffffffe820ef79bab","b":"5","gx":"7","gy":"1112b53010172edf2664","group":1024,"walkers":32768,"dp_bits":20}
+}
