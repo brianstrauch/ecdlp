@@ -1,0 +1,23 @@
+{
+  "pid": 36659,
+  "phase": "waiting",
+  "round": 34628212,
+  "preservedSubmissionSetting": true,
+  "protectedFilesUnchanged": 19,
+  "deletedCheckpointsStillAbsent": [
+    "ecdlp-96/34599412/checkpoint.bin"
+  ],
+  "cancelledRounds": [
+    "ecdlp-96/34628212",
+    "ecdlp-96/34599412"
+  ],
+  "runtimeMatchesValidatedFiles": [
+    "bin/ecdlp-36",
+    "bin/ecdlp-52",
+    "bin/ecdlp-64",
+    "bin/ecdlp-80",
+    "bin/ecdlp-96",
+    "scripts/run.py"
+  ],
+  "updatedAt": "2026-12-08T01:27:33.390599+00:00"
+}

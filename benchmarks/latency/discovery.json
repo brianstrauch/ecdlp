@@ -1,0 +1,46 @@
+[
+  {
+    "mode": "serial",
+    "seconds": 0.626248084,
+    "curves": [
+      "ecdlp-36",
+      "ecdlp-52",
+      "ecdlp-64",
+      "ecdlp-80",
+      "ecdlp-96"
+    ]
+  },
+  {
+    "mode": "parallel",
+    "seconds": 0.15711183400000006,
+    "curves": [
+      "ecdlp-36",
+      "ecdlp-52",
+      "ecdlp-64",
+      "ecdlp-80",
+      "ecdlp-96"
+    ]
+  },
+  {
+    "mode": "parallel",
+    "seconds": 0.08531345899999998,
+    "curves": [
+      "ecdlp-36",
+      "ecdlp-52",
+      "ecdlp-64",
+      "ecdlp-80",
+      "ecdlp-96"
+    ]
+  },
+  {
+    "mode": "serial",
+    "seconds": 0.317490209,
+    "curves": [
+      "ecdlp-36",
+      "ecdlp-52",
+      "ecdlp-64",
+      "ecdlp-80",
+      "ecdlp-96"
+    ]
+  }
+]

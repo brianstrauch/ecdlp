@@ -1,0 +1,13 @@
+GPU: Apple M5; group 1024; shared bytes 24576
+10.0s  6525551206 steps  651.89 M steps/s  5995 distinguished points
+Run: 6525551206 steps in 10.010s (651.88 M steps/s)
+GPU execution: 9.527s of 10.010s total
+Negation diagnostics: Diagnostics { cycle_escapes: 24642376, age_restarts: 0, fruitless: 48, distinguished_hits: 6043 }
+10.0s  6542333750 steps  653.65 M steps/s  6017 distinguished points
+Run: 6542333750 steps in 10.009s (653.65 M steps/s)
+GPU execution: 9.528s of 10.009s total
+Negation diagnostics: Diagnostics { cycle_escapes: 24704752, age_restarts: 0, fruitless: 54, distinguished_hits: 6071 }
+10.0s  6466824513 steps  646.18 M steps/s  6060 distinguished points
+Run: 6466824513 steps in 10.008s (646.18 M steps/s)
+GPU execution: 9.529s of 10.008s total
+Negation diagnostics: Diagnostics { cycle_escapes: 24422186, age_restarts: 0, fruitless: 51, distinguished_hits: 6111 }

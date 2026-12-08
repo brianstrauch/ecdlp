@@ -1,0 +1,142 @@
+[
+  {
+    "bits": 52,
+    "warm": false,
+    "sample": 0,
+    "startupWallSeconds": 0.06325604100000004,
+    "requestWallSeconds": 0.30647933299999996,
+    "setupSeconds": 0.015947917,
+    "searchSeconds": 0.226758083,
+    "wallSeconds": 0.243002
+  },
+  {
+    "bits": 52,
+    "warm": false,
+    "sample": 1,
+    "startupWallSeconds": 0.03677408300000007,
+    "requestWallSeconds": 0.29345620800000005,
+    "setupSeconds": 0.015903667,
+    "searchSeconds": 0.2399825,
+    "wallSeconds": 0.256456417
+  },
+  {
+    "bits": 52,
+    "warm": false,
+    "sample": 2,
+    "startupWallSeconds": 0.036328417,
+    "requestWallSeconds": 0.212821417,
+    "setupSeconds": 0.015865292,
+    "searchSeconds": 0.160015709,
+    "wallSeconds": 0.17630275
+  },
+  {
+    "bits": 52,
+    "warm": false,
+    "sample": 3,
+    "startupWallSeconds": 0.03584816600000007,
+    "requestWallSeconds": 0.31301833300000004,
+    "setupSeconds": 0.015943417,
+    "searchSeconds": 0.260683458,
+    "wallSeconds": 0.276950709
+  },
+  {
+    "bits": 52,
+    "warm": false,
+    "sample": 4,
+    "startupWallSeconds": 0.03539545799999999,
+    "requestWallSeconds": 0.20122762500000002,
+    "setupSeconds": 0.015914459,
+    "searchSeconds": 0.149408292,
+    "wallSeconds": 0.165612167
+  },
+  {
+    "bits": 52,
+    "warm": false,
+    "sample": 5,
+    "startupWallSeconds": 0.0342292500000001,
+    "requestWallSeconds": 0.2910217500000001,
+    "setupSeconds": 0.015894542,
+    "searchSeconds": 0.2403475,
+    "wallSeconds": 0.256592458
+  },
+  {
+    "bits": 52,
+    "warm": false,
+    "sample": 6,
+    "startupWallSeconds": 0.034829750000000104,
+    "requestWallSeconds": 0.2238696250000003,
+    "setupSeconds": 0.015920083,
+    "searchSeconds": 0.172477833,
+    "wallSeconds": 0.188828833
+  },
+  {
+    "bits": 52,
+    "warm": true,
+    "sample": 0,
+    "startupWallSeconds": 0.03481325000000002,
+    "requestWallSeconds": 0.2706427920000003,
+    "setupSeconds": 0.015897084,
+    "searchSeconds": 0.219421916,
+    "wallSeconds": 0.235629125
+  },
+  {
+    "bits": 52,
+    "warm": true,
+    "sample": 1,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.32454404199999987,
+    "setupSeconds": 0.01578575,
+    "searchSeconds": 0.308094166,
+    "wallSeconds": 0.324371084
+  },
+  {
+    "bits": 52,
+    "warm": true,
+    "sample": 2,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.16364625000000022,
+    "setupSeconds": 0.01573725,
+    "searchSeconds": 0.147295959,
+    "wallSeconds": 0.16348325
+  },
+  {
+    "bits": 52,
+    "warm": true,
+    "sample": 3,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.26400391700000014,
+    "setupSeconds": 0.01575225,
+    "searchSeconds": 0.247755084,
+    "wallSeconds": 0.263838708
+  },
+  {
+    "bits": 52,
+    "warm": true,
+    "sample": 4,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.1495647499999997,
+    "setupSeconds": 0.015824458,
+    "searchSeconds": 0.133278208,
+    "wallSeconds": 0.149402208
+  },
+  {
+    "bits": 52,
+    "warm": true,
+    "sample": 5,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.23815695899999945,
+    "setupSeconds": 0.015765916,
+    "searchSeconds": 0.221867458,
+    "wallSeconds": 0.237987416
+  },
+  {
+    "bits": 52,
+    "warm": true,
+    "sample": 6,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.17604458300000037,
+    "setupSeconds": 0.015780542,
+    "searchSeconds": 0.159657708,
+    "wallSeconds": 0.175892167
+  }
+]

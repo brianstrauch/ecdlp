@@ -1,0 +1,56 @@
+{
+  "command": [
+    "./state/latency/bin/ecdlp-latency-80",
+    "rho-bench",
+    "--samples",
+    "3",
+    "--seconds",
+    "10"
+  ],
+  "processWallSeconds": 30.489142290999997,
+  "exitCode": 0,
+  "rows": [
+    {
+      "curveId": "ecdlp-80",
+      "event": "ready",
+      "precomputedPoints": null,
+      "startupSeconds": 0.030815292
+    },
+    {
+      "curveId": "ecdlp-80",
+      "method": "rho",
+      "msteps": 651.8827632421769,
+      "operations": 6525551206,
+      "sample": 0,
+      "scalarHex": null,
+      "searchSeconds": 10.010314084,
+      "setupSeconds": 0.142418583,
+      "solved": false,
+      "wallSeconds": 10.153459291
+    },
+    {
+      "curveId": "ecdlp-80",
+      "method": "rho",
+      "msteps": 653.649635937954,
+      "operations": 6542333750,
+      "sample": 1,
+      "scalarHex": null,
+      "searchSeconds": 10.008930458,
+      "setupSeconds": 0.13973575,
+      "solved": false,
+      "wallSeconds": 10.149449542
+    },
+    {
+      "curveId": "ecdlp-80",
+      "method": "rho",
+      "msteps": 646.177665385022,
+      "operations": 6466824513,
+      "sample": 2,
+      "scalarHex": null,
+      "searchSeconds": 10.007811875,
+      "setupSeconds": 0.135841417,
+      "solved": false,
+      "wallSeconds": 10.1444325
+    }
+  ]
+}

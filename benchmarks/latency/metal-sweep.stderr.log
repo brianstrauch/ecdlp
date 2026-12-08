@@ -1,0 +1,104 @@
+GPU: Apple M5; group 128; shared bytes 3072
+Run: 2287726690 steps in 5.002s (457.35 M steps/s)
+GPU execution: 4.640s of 5.002s total
+Negation diagnostics: Diagnostics { cycle_escapes: 8642275, age_restarts: 0, fruitless: 20, distinguished_hits: 2061 }
+Run: 2516292067 steps in 5.010s (502.29 M steps/s)
+GPU execution: 4.829s of 5.010s total
+Negation diagnostics: Diagnostics { cycle_escapes: 9505546, age_restarts: 0, fruitless: 16, distinguished_hits: 2291 }
+Run: 2650485365 steps in 5.025s (527.45 M steps/s)
+GPU execution: 4.883s of 5.025s total
+Negation diagnostics: Diagnostics { cycle_escapes: 10002977, age_restarts: 0, fruitless: 18, distinguished_hits: 2486 }
+Run: 2684031886 steps in 5.114s (524.88 M steps/s)
+GPU execution: 4.937s of 5.114s total
+Negation diagnostics: Diagnostics { cycle_escapes: 10117272, age_restarts: 0, fruitless: 15, distinguished_hits: 2529 }
+GPU: Apple M5; group 256; shared bytes 6144
+Run: 2558227419 steps in 5.002s (511.42 M steps/s)
+GPU execution: 4.614s of 5.002s total
+Negation diagnostics: Diagnostics { cycle_escapes: 9662700, age_restarts: 0, fruitless: 21, distinguished_hits: 2308 }
+Run: 2952449261 steps in 5.002s (590.26 M steps/s)
+GPU execution: 4.788s of 5.002s total
+Negation diagnostics: Diagnostics { cycle_escapes: 11153950, age_restarts: 0, fruitless: 17, distinguished_hits: 2674 }
+Run: 3187292369 steps in 5.017s (635.25 M steps/s)
+GPU execution: 4.839s of 5.017s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12029993, age_restarts: 0, fruitless: 25, distinguished_hits: 2986 }
+Run: 3220838790 steps in 5.086s (633.32 M steps/s)
+GPU execution: 4.883s of 5.086s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12143629, age_restarts: 0, fruitless: 19, distinguished_hits: 3030 }
+GPU: Apple M5; group 512; shared bytes 12288
+Run: 2505803501 steps in 5.001s (501.11 M steps/s)
+GPU execution: 4.633s of 5.001s total
+Negation diagnostics: Diagnostics { cycle_escapes: 9464438, age_restarts: 0, fruitless: 21, distinguished_hits: 2268 }
+Run: 3229239672 steps in 5.011s (644.40 M steps/s)
+GPU execution: 4.777s of 5.011s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12197861, age_restarts: 0, fruitless: 19, distinguished_hits: 2924 }
+Run: 3422143351 steps in 5.026s (680.90 M steps/s)
+GPU execution: 4.835s of 5.026s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12917315, age_restarts: 0, fruitless: 27, distinguished_hits: 3207 }
+Run: 3489242126 steps in 5.146s (678.01 M steps/s)
+GPU execution: 4.933s of 5.146s total
+Negation diagnostics: Diagnostics { cycle_escapes: 13157870, age_restarts: 0, fruitless: 23, distinguished_hits: 3282 }
+GPU: Apple M5; group 1024; shared bytes 24576
+Run: 2566614866 steps in 5.002s (513.14 M steps/s)
+GPU execution: 4.632s of 5.002s total
+Negation diagnostics: Diagnostics { cycle_escapes: 9694390, age_restarts: 0, fruitless: 21, distinguished_hits: 2317 }
+Run: 3279565804 steps in 5.013s (654.22 M steps/s)
+GPU execution: 4.777s of 5.013s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12388034, age_restarts: 0, fruitless: 21, distinguished_hits: 2966 }
+Run: 3455694397 steps in 5.041s (685.48 M steps/s)
+GPU execution: 4.851s of 5.041s total
+Negation diagnostics: Diagnostics { cycle_escapes: 13043818, age_restarts: 0, fruitless: 27, distinguished_hits: 3237 }
+Run: 3355041502 steps in 5.035s (666.33 M steps/s)
+GPU execution: 4.818s of 5.035s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12651065, age_restarts: 0, fruitless: 20, distinguished_hits: 3154 }
+GPU: Apple M5; group 1024; shared bytes 24576
+Run: 3489242126 steps in 5.154s (676.95 M steps/s)
+GPU execution: 4.943s of 5.154s total
+Negation diagnostics: Diagnostics { cycle_escapes: 13157870, age_restarts: 0, fruitless: 23, distinguished_hits: 3282 }
+Run: 3455694397 steps in 5.031s (686.83 M steps/s)
+GPU execution: 4.848s of 5.031s total
+Negation diagnostics: Diagnostics { cycle_escapes: 13043818, age_restarts: 0, fruitless: 27, distinguished_hits: 3237 }
+Run: 3313117986 steps in 5.001s (662.52 M steps/s)
+GPU execution: 4.765s of 5.001s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12514335, age_restarts: 0, fruitless: 21, distinguished_hits: 2983 }
+Run: 2577099501 steps in 5.002s (515.24 M steps/s)
+GPU execution: 4.633s of 5.002s total
+Negation diagnostics: Diagnostics { cycle_escapes: 9734029, age_restarts: 0, fruitless: 21, distinguished_hits: 2326 }
+GPU: Apple M5; group 512; shared bytes 12288
+Run: 3489242126 steps in 5.170s (674.90 M steps/s)
+GPU execution: 4.945s of 5.170s total
+Negation diagnostics: Diagnostics { cycle_escapes: 13157870, age_restarts: 0, fruitless: 23, distinguished_hits: 3282 }
+Run: 3455694397 steps in 5.032s (686.79 M steps/s)
+GPU execution: 4.848s of 5.032s total
+Negation diagnostics: Diagnostics { cycle_escapes: 13043818, age_restarts: 0, fruitless: 27, distinguished_hits: 3237 }
+Run: 3229239672 steps in 5.012s (644.32 M steps/s)
+GPU execution: 4.780s of 5.012s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12197861, age_restarts: 0, fruitless: 19, distinguished_hits: 2924 }
+Run: 2501609534 steps in 5.003s (500.05 M steps/s)
+GPU execution: 4.637s of 5.003s total
+Negation diagnostics: Diagnostics { cycle_escapes: 9448661, age_restarts: 0, fruitless: 21, distinguished_hits: 2265 }
+GPU: Apple M5; group 256; shared bytes 6144
+Run: 3220838790 steps in 5.089s (632.88 M steps/s)
+GPU execution: 4.886s of 5.089s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12143629, age_restarts: 0, fruitless: 19, distinguished_hits: 3030 }
+Run: 3187292369 steps in 5.005s (636.81 M steps/s)
+GPU execution: 4.832s of 5.005s total
+Negation diagnostics: Diagnostics { cycle_escapes: 12029993, age_restarts: 0, fruitless: 25, distinguished_hits: 2986 }
+Run: 2977612903 steps in 5.003s (595.13 M steps/s)
+GPU execution: 4.788s of 5.003s total
+Negation diagnostics: Diagnostics { cycle_escapes: 11248617, age_restarts: 0, fruitless: 17, distinguished_hits: 2689 }
+Run: 2554034161 steps in 5.001s (510.72 M steps/s)
+GPU execution: 4.614s of 5.001s total
+Negation diagnostics: Diagnostics { cycle_escapes: 9646686, age_restarts: 0, fruitless: 21, distinguished_hits: 2300 }
+GPU: Apple M5; group 128; shared bytes 3072
+Run: 2684031886 steps in 5.115s (524.71 M steps/s)
+GPU execution: 4.950s of 5.115s total
+Negation diagnostics: Diagnostics { cycle_escapes: 10117272, age_restarts: 0, fruitless: 15, distinguished_hits: 2529 }
+Run: 2684035373 steps in 5.019s (534.77 M steps/s)
+GPU execution: 4.873s of 5.019s total
+Negation diagnostics: Diagnostics { cycle_escapes: 10129962, age_restarts: 0, fruitless: 18, distinguished_hits: 2521 }
+Run: 2516292067 steps in 5.006s (502.66 M steps/s)
+GPU execution: 4.821s of 5.006s total
+Negation diagnostics: Diagnostics { cycle_escapes: 9505546, age_restarts: 0, fruitless: 16, distinguished_hits: 2291 }
+Run: 2279339336 steps in 5.003s (455.59 M steps/s)
+GPU execution: 4.640s of 5.003s total
+Negation diagnostics: Diagnostics { cycle_escapes: 8610522, age_restarts: 0, fruitless: 20, distinguished_hits: 2053 }

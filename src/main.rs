@@ -1,5 +1,6 @@
 mod gpu;
 mod math;
+mod prepared;
 mod search;
 mod validation;
 use clap::{Parser, Subcommand};
@@ -97,7 +98,7 @@ fn run() -> Result<(), String> {
                 return Err("Benchmark needs a positive duration".into());
             }
             let init = Instant::now();
-            let mut search = Search::new(
+            let mut search = Search::new_prepared(
                 "benchmark".into(),
                 G.times(0x71dd3a91efc15b326b % N),
                 G,
@@ -158,7 +159,7 @@ fn run() -> Result<(), String> {
                     .map_err(|e| e.to_string())?
                     .as_nanos() as u64;
                 eprintln!("Initializing {WALKERS} walks for {label}");
-                Search::new(label.clone(), target, G, N, CURVE_B, WALKERS, DP_BITS, seed)
+                Search::new_prepared(label.clone(), target, G, N, CURVE_B, WALKERS, DP_BITS, seed)
             };
             if search.order != N
                 || search.generator != G

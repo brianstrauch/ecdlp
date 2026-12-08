@@ -1,0 +1,104 @@
+{
+  "command": [
+    "./state/latency/bin/ecdlp-latency-64",
+    "rho-bench",
+    "--samples",
+    "7",
+    "--seconds",
+    "45"
+  ],
+  "processWallSeconds": 56.837751791,
+  "exitCode": 0,
+  "rows": [
+    {
+      "curveId": "ecdlp-64",
+      "event": "ready",
+      "precomputedPoints": null,
+      "startupSeconds": 0.030393458
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "rho",
+      "msteps": 962.3376670693602,
+      "operations": 11008989659,
+      "sample": 0,
+      "scalarHex": "46a91fae4f2a169d",
+      "searchSeconds": 11.43984075,
+      "setupSeconds": 0.074523542,
+      "solved": true,
+      "wallSeconds": 11.515087458
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "rho",
+      "msteps": 961.1215914357462,
+      "operations": 5777007583,
+      "sample": 1,
+      "scalarHex": "a419172fec749ec5",
+      "searchSeconds": 6.010693792,
+      "setupSeconds": 0.073991292,
+      "solved": true,
+      "wallSeconds": 6.085483167
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "rho",
+      "msteps": 959.6018727007644,
+      "operations": 7110132611,
+      "sample": 2,
+      "scalarHex": "c7b042115721d94b",
+      "searchSeconds": 7.409460958,
+      "setupSeconds": 0.073939125,
+      "solved": true,
+      "wallSeconds": 7.484132167
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "rho",
+      "msteps": 961.5309750350918,
+      "operations": 6749603658,
+      "sample": 3,
+      "scalarHex": "6c57a7bb4706f60b",
+      "searchSeconds": 7.019642459,
+      "setupSeconds": 0.074101917,
+      "solved": true,
+      "wallSeconds": 7.094433917
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "rho",
+      "msteps": 957.4541696097939,
+      "operations": 8761915874,
+      "sample": 4,
+      "scalarHex": "3b4c91c922919038",
+      "searchSeconds": 9.151264,
+      "setupSeconds": 0.074188708,
+      "solved": true,
+      "wallSeconds": 9.226204416
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "rho",
+      "msteps": 961.3773914365044,
+      "operations": 10832913248,
+      "sample": 5,
+      "scalarHex": "c4905389484e89c",
+      "searchSeconds": 11.268117333,
+      "setupSeconds": 0.0739065,
+      "solved": true,
+      "wallSeconds": 11.34295475
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "rho",
+      "msteps": 964.371750174465,
+      "operations": 3831769456,
+      "sample": 6,
+      "scalarHex": "5bf92c3761bb1878",
+      "searchSeconds": 3.973332333,
+      "setupSeconds": 0.074217083,
+      "solved": true,
+      "wallSeconds": 4.048318792
+    }
+  ]
+}

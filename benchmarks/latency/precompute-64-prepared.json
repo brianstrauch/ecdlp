@@ -1,0 +1,106 @@
+{
+  "command": [
+    "./state/latency/bin/ecdlp-latency-64",
+    "rho-bench",
+    "--samples",
+    "7",
+    "--seconds",
+    "45",
+    "--table",
+    "./state/latency/precompute-64.bin"
+  ],
+  "processWallSeconds": 11.813906665999994,
+  "exitCode": 0,
+  "rows": [
+    {
+      "curveId": "ecdlp-64",
+      "event": "ready",
+      "precomputedPoints": 262144,
+      "startupSeconds": 0.07874
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "precomputed-rho",
+      "msteps": 969.4137658896344,
+      "operations": 1548943170,
+      "sample": 0,
+      "scalarHex": "46a91fae4f2a169d",
+      "searchSeconds": 1.597814292,
+      "setupSeconds": 0.096355625,
+      "solved": true,
+      "wallSeconds": 1.6951917920000001
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "precomputed-rho",
+      "msteps": 978.7473792707516,
+      "operations": 1046550471,
+      "sample": 1,
+      "scalarHex": "a419172fec749ec5",
+      "searchSeconds": 1.069275375,
+      "setupSeconds": 0.100315916,
+      "solved": true,
+      "wallSeconds": 1.170591583
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "precomputed-rho",
+      "msteps": 971.0758442400241,
+      "operations": 1431694221,
+      "sample": 2,
+      "scalarHex": "c7b042115721d94b",
+      "searchSeconds": 1.474338209,
+      "setupSeconds": 0.096623542,
+      "solved": true,
+      "wallSeconds": 1.5719025
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "precomputed-rho",
+      "msteps": 965.1976307846539,
+      "operations": 1708012963,
+      "sample": 3,
+      "scalarHex": "6c57a7bb4706f60b",
+      "searchSeconds": 1.769599208,
+      "setupSeconds": 0.100074334,
+      "solved": true,
+      "wallSeconds": 1.870655417
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "precomputed-rho",
+      "msteps": 977.8266233330178,
+      "operations": 1080068134,
+      "sample": 4,
+      "scalarHex": "3b4c91c922919038",
+      "searchSeconds": 1.104559958,
+      "setupSeconds": 0.100695042,
+      "solved": true,
+      "wallSeconds": 1.206411583
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "precomputed-rho",
+      "msteps": 972.4634477696026,
+      "operations": 1281027680,
+      "sample": 5,
+      "scalarHex": "c4905389484e89c",
+      "searchSeconds": 1.317301625,
+      "setupSeconds": 0.100599208,
+      "solved": true,
+      "wallSeconds": 1.418831125
+    },
+    {
+      "curveId": "ecdlp-64",
+      "method": "precomputed-rho",
+      "msteps": 962.2655933629848,
+      "operations": 2587100284,
+      "sample": 6,
+      "scalarHex": "5bf92c3761bb1878",
+      "searchSeconds": 2.688551167,
+      "setupSeconds": 0.099642875,
+      "solved": true,
+      "wallSeconds": 2.789326167
+    }
+  ]
+}

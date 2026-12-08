@@ -2,7 +2,17 @@
 name = "ecdlp"
 version = "0.1.0"
 edition = "2021"
+default-run = "ecdlp"
 description = "Checkpointed Apple Metal solver for ecdlp.live prime challenges through 96 bits"
+
+[[bin]]
+name = "ecdlp-latency"
+path = "experiments/latency/main.rs"
+
+[[bin]]
+name = "ecdlpctl"
+path = "tools/main.rs"
+required-features = ["tooling"]
 
 [features]
 default = ["curve80"]
@@ -11,6 +21,7 @@ curve52 = []
 curve64 = []
 curve80 = []
 curve96 = []
+tooling = ["dep:anyhow", "dep:chrono", "dep:hex", "dep:hmac", "dep:libc", "dep:plist", "dep:sha2", "dep:signal-hook", "dep:tempfile", "dep:ureq"]
 
 [dependencies]
 metal = "0.32"
@@ -21,6 +32,17 @@ bincode = "1.3"
 clap = { version = "4", features = ["derive"] }
 ctrlc = "3"
 num-bigint = "0.4"
+
+anyhow = { version = "1", optional = true }
+chrono = { version = "0.4", optional = true }
+hex = { version = "0.4", optional = true }
+hmac = { version = "0.12", optional = true }
+libc = { version = "0.2", optional = true }
+plist = { version = "1", optional = true }
+sha2 = { version = "0.10", optional = true }
+signal-hook = { version = "0.3", optional = true }
+tempfile = { version = "3", optional = true }
+ureq = { version = "2.12", features = ["json"], optional = true }
 
 [build-dependencies]
 serde_json = "1"

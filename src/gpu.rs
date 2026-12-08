@@ -26,9 +26,16 @@ pub struct Gpu {
     queue: CommandQueue,
     library: Library,
     pipeline: ComputePipelineState,
+    group: u64,
 }
 impl Gpu {
     pub fn new() -> Result<Self, String> {
+        Self::with_group(GROUP)
+    }
+    pub fn with_group(group: u64) -> Result<Self, String> {
+        if !group.is_power_of_two() || !(32..=1024).contains(&group) {
+            return Err("Threadgroup size must be a power of two in 32..=1024".into());
+        }
         let device = Device::system_default().ok_or("No Metal GPU available")?;
         let options = CompileOptions::new();
         let field = if BITS >= 80 {
@@ -37,7 +44,7 @@ impl Gpu {
             include_str!("field_small.metal")
         };
         let mut prefix = format!(
-            "#define WALK_BATCH 1\n#define GROUP_SIZE {GROUP}\n#define FIELD_BITS {BITS}\n#define STORAGE_BITS {}\n",
+            "#define WALK_BATCH 1\n#define GROUP_SIZE {group}\n#define FIELD_BITS {BITS}\n#define STORAGE_BITS {}\n",
             crate::math::STORAGE_BITS
         );
         if BITS <= 64 {
@@ -56,13 +63,13 @@ impl Gpu {
         let library = device.new_library_with_source(&source, &options)?;
         let function = library.get_function("walk_batch", None)?;
         let pipeline = device.new_compute_pipeline_state_with_function(&function)?;
-        if GROUP > pipeline.max_total_threads_per_threadgroup()
-            || GROUP % pipeline.thread_execution_width() != 0
+        if group > pipeline.max_total_threads_per_threadgroup()
+            || group % pipeline.thread_execution_width() != 0
         {
             return Err("GPU does not support the configured threadgroup size".into());
         }
         eprintln!(
-            "GPU: {}; group {GROUP}; shared bytes {}",
+            "GPU: {}; group {group}; shared bytes {}",
             device.name(),
             pipeline.static_threadgroup_memory_length()
         );
@@ -72,6 +79,7 @@ impl Gpu {
             queue,
             library,
             pipeline,
+            group,
         })
     }
     pub fn buffer<T: Copy>(&self, values: &[T]) -> Buffer {
@@ -115,8 +123,8 @@ impl Gpu {
                 size_of::<Config>() as u64,
                 (&cfg as *const Config).cast(),
             );
-            let threads = (cfg.walk_count as u64).div_ceil(GROUP) * GROUP;
-            encoder.dispatch_threads(MTLSize::new(threads, 1, 1), MTLSize::new(GROUP, 1, 1));
+            let threads = (cfg.walk_count as u64).div_ceil(self.group) * self.group;
+            encoder.dispatch_threads(MTLSize::new(threads, 1, 1), MTLSize::new(self.group, 1, 1));
             encoder.end_encoding();
             command.commit();
             command.wait_until_completed();

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "./state/latency/bin/ecdlp-latency-36",
+    "bsgs-build",
+    "--table",
+    "./state/latency/bsgs-36.bin",
+    "--table-bits",
+    "18"
+  ],
+  "processWallSeconds": 0.047644,
+  "exitCode": 0,
+  "rows": [
+    {
+      "buildAndSaveSeconds": 0.041095,
+      "buildSeconds": 0.037075417,
+      "bytes": 4194304,
+      "curveId": "ecdlp-36",
+      "tableBits": 18
+    }
+  ]
+}

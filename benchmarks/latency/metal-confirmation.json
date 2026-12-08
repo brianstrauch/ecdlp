@@ -1,0 +1,74 @@
+{
+  "command": [
+    "./state/latency/bin/ecdlp-latency-80",
+    "sweep",
+    "--groups",
+    "1024",
+    "--walkers",
+    "32768,131072",
+    "--seconds",
+    "20",
+    "--repetitions",
+    "2"
+  ],
+  "processWallSeconds": 81.5046225,
+  "exitCode": 0,
+  "rows": [
+    {
+      "curveId": "ecdlp-80",
+      "group": 1024,
+      "method": "rho",
+      "msteps": 662.0234164388645,
+      "operations": 13244058068,
+      "repetition": 0,
+      "scalarHex": null,
+      "searchSeconds": 20.005422375,
+      "setupSeconds": 0.138675,
+      "solved": false,
+      "walkers": 32768,
+      "wallSeconds": 20.144981375
+    },
+    {
+      "curveId": "ecdlp-80",
+      "group": 1024,
+      "method": "rho",
+      "msteps": 647.7529269726423,
+      "operations": 12984014418,
+      "repetition": 0,
+      "scalarHex": null,
+      "searchSeconds": 20.044702042,
+      "setupSeconds": 0.55353375,
+      "solved": false,
+      "walkers": 131072,
+      "wallSeconds": 20.600851541
+    },
+    {
+      "curveId": "ecdlp-80",
+      "group": 1024,
+      "method": "rho",
+      "msteps": 645.369836332203,
+      "operations": 12916912974,
+      "repetition": 1,
+      "scalarHex": null,
+      "searchSeconds": 20.014745417,
+      "setupSeconds": 0.54745875,
+      "solved": false,
+      "walkers": 131072,
+      "wallSeconds": 20.564901167
+    },
+    {
+      "curveId": "ecdlp-80",
+      "group": 1024,
+      "method": "rho",
+      "msteps": 629.9293419739469,
+      "operations": 12606594003,
+      "repetition": 1,
+      "scalarHex": null,
+      "searchSeconds": 20.012711209,
+      "setupSeconds": 0.138709375,
+      "solved": false,
+      "walkers": 32768,
+      "wallSeconds": 20.1521565
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "curveId": "ecdlp-36",
+    "fixedPreparationSeconds": 4.6792e-05,
+    "identical": true,
+    "preparedSeconds": 0.000571875,
+    "productionSeconds": 0.000596541,
+    "referenceSeconds": 0.019607,
+    "speedup": 32.867816294269794,
+    "walkers": 256
+  },
+  {
+    "curveId": "ecdlp-52",
+    "fixedPreparationSeconds": 6.5209e-05,
+    "identical": true,
+    "preparedSeconds": 0.016098917,
+    "productionSeconds": 0.016356875,
+    "referenceSeconds": 0.856634167,
+    "speedup": 52.37150537617974,
+    "walkers": 8192
+  },
+  {
+    "curveId": "ecdlp-64",
+    "fixedPreparationSeconds": 7.6125e-05,
+    "identical": true,
+    "preparedSeconds": 0.074732084,
+    "productionSeconds": 0.075897416,
+    "referenceSeconds": 4.210381,
+    "speedup": 55.474629070375734,
+    "walkers": 32768
+  },
+  {
+    "curveId": "ecdlp-80",
+    "fixedPreparationSeconds": 0.000140125,
+    "identical": true,
+    "preparedSeconds": 0.137791208,
+    "productionSeconds": 0.138141625,
+    "referenceSeconds": 8.544344833,
+    "speedup": 61.85206546542363,
+    "walkers": 32768
+  },
+  {
+    "curveId": "ecdlp-96",
+    "fixedPreparationSeconds": 0.000174917,
+    "identical": true,
+    "preparedSeconds": 0.171338833,
+    "productionSeconds": 0.1702255,
+    "referenceSeconds": 11.60347375,
+    "speedup": 68.16530866409556,
+    "walkers": 32768
+  }
+]

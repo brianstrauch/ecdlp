@@ -1,0 +1,27 @@
+{
+  "command": [
+    "./state/latency/bin/ecdlp-latency-64",
+    "precompute",
+    "--table",
+    "./state/latency/precompute-64.bin",
+    "--entries",
+    "262144",
+    "--dp",
+    "16",
+    "--seconds",
+    "120"
+  ],
+  "processWallSeconds": 18.389170084,
+  "exitCode": 0,
+  "rows": [
+    {
+      "buildSeconds": 18.189736708,
+      "curveId": "ecdlp-64",
+      "dpBits": 16,
+      "entries": 262144,
+      "fileBytes": 20981865,
+      "goal": 262144,
+      "operations": 17758248307
+    }
+  ]
+}

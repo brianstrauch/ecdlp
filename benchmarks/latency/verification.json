@@ -1,0 +1,223 @@
+[
+  {
+    "name": "CPU tests and experimental builds",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "experiments/latency/build.py",
+      "--cargo",
+      "cargo"
+    ],
+    "seconds": 56.500205416,
+    "exitCode": 0,
+    "stdout": "\nrunning 5 tests\ntest bsgs::tests::bsgs_handles_baby_giant_and_negated_boundaries ... ok\ntest prepared::tests::projective_and_windows_match_independent_affine_arithmetic ... ok\ntest search::tests::expanding_a_checkpoint_preserves_its_existing_equations ... ok\ntest setup::tests::fast_setup_preserves_original_seeded_walks_and_equations ... ok\ntest search::tests::prepared_initialization_preserves_seeded_search_state ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s\n\nBuilt and CPU-tested 36\n\nrunning 5 tests\ntest bsgs::tests::bsgs_handles_baby_giant_and_negated_boundaries ... ok\ntest prepared::tests::projective_and_windows_match_independent_affine_arithmetic ... ok\ntest search::tests::expanding_a_checkpoint_preserves_its_existing_equations ... ok\ntest setup::tests::fast_setup_preserves_original_seeded_walks_and_equations ... ok\ntest search::tests::prepared_initialization_preserves_seeded_search_state ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n\nBuilt and CPU-tested 52\n\nrunning 5 tests\ntest bsgs::tests::bsgs_handles_baby_giant_and_negated_boundaries ... ok\ntest prepared::tests::projective_and_windows_match_independent_affine_arithmetic ... ok\ntest setup::tests::fast_setup_preserves_original_seeded_walks_and_equations ... ok\ntest search::tests::expanding_a_checkpoint_preserves_its_existing_equations ... ok\ntest search::tests::prepared_initialization_preserves_seeded_search_state ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s\n\nBuilt and CPU-tested 64\n\nrunning 5 tests\ntest bsgs::tests::bsgs_handles_baby_giant_and_negated_boundaries ... ok\ntest prepared::tests::projective_and_windows_match_independent_affine_arithmetic ... ok\ntest search::tests::expanding_a_checkpoint_preserves_its_existing_equations ... ok\ntest setup::tests::fast_setup_preserves_original_seeded_walks_and_equations ... ok\ntest search::tests::prepared_initialization_preserves_seeded_search_state ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s\n\nBuilt and CPU-tested 80\n\nrunning 5 tests\ntest bsgs::tests::bsgs_handles_baby_giant_and_negated_boundaries ... ok\ntest prepared::tests::projective_and_windows_match_independent_affine_arithmetic ... ok\ntest setup::tests::fast_setup_preserves_original_seeded_walks_and_equations ... ok\ntest search::tests::expanding_a_checkpoint_preserves_its_existing_equations ... ok\ntest search::tests::prepared_initialization_preserves_seeded_search_state ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s\n\nBuilt and CPU-tested 96\n",
+    "stderr": "   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 5.13s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n     Running unittests experiments/latency/main.rs (target/release/build/ecdlp/2a55e663bbf7d6d0/out/ecdlp_latency-2a55e663bbf7d6d0)\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 6.97s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 4.37s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n     Running unittests experiments/latency/main.rs (target/release/build/ecdlp/898176e177177e49/out/ecdlp_latency-898176e177177e49)\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 6.98s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 4.00s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n     Running unittests experiments/latency/main.rs (target/release/build/ecdlp/4222a3a698f154fc/out/ecdlp_latency-4222a3a698f154fc)\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 6.54s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 4.04s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n     Running unittests experiments/latency/main.rs (target/release/build/ecdlp/54bcb1ebee0c346e/out/ecdlp_latency-54bcb1ebee0c346e)\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 6.55s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 4.03s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n     Running unittests experiments/latency/main.rs (target/release/build/ecdlp/457de941038a048d/out/ecdlp_latency-457de941038a048d)\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\n    Finished `release` profile [optimized] target(s) in 6.64s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n"
+  },
+  {
+    "name": "Isolated setup 36",
+    "command": [
+      "./state/latency/bin/ecdlp-latency-36",
+      "setup"
+    ],
+    "seconds": 0.04811633399999948,
+    "exitCode": 0,
+    "stdout": "{\"curveId\":\"ecdlp-36\",\"fixedPreparationSeconds\":0.000046792,\"identical\":true,\"preparedSeconds\":0.000571875,\"productionSeconds\":0.000596541,\"referenceSeconds\":0.019607,\"speedup\":32.867816294269794,\"walkers\":256}\n",
+    "stderr": ""
+  },
+  {
+    "name": "Isolated setup 52",
+    "command": [
+      "./state/latency/bin/ecdlp-latency-52",
+      "setup"
+    ],
+    "seconds": 0.9199192909999994,
+    "exitCode": 0,
+    "stdout": "{\"curveId\":\"ecdlp-52\",\"fixedPreparationSeconds\":0.000065209,\"identical\":true,\"preparedSeconds\":0.016098917,\"productionSeconds\":0.016356875,\"referenceSeconds\":0.856634167,\"speedup\":52.37150537617974,\"walkers\":8192}\n",
+    "stderr": ""
+  },
+  {
+    "name": "Isolated setup 64",
+    "command": [
+      "./state/latency/bin/ecdlp-latency-64",
+      "setup"
+    ],
+    "seconds": 4.394238708000003,
+    "exitCode": 0,
+    "stdout": "{\"curveId\":\"ecdlp-64\",\"fixedPreparationSeconds\":0.000076125,\"identical\":true,\"preparedSeconds\":0.074732084,\"productionSeconds\":0.075897416,\"referenceSeconds\":4.210381,\"speedup\":55.474629070375734,\"walkers\":32768}\n",
+    "stderr": ""
+  },
+  {
+    "name": "Isolated setup 80",
+    "command": [
+      "./state/latency/bin/ecdlp-latency-80",
+      "setup"
+    ],
+    "seconds": 8.856633875000007,
+    "exitCode": 0,
+    "stdout": "{\"curveId\":\"ecdlp-80\",\"fixedPreparationSeconds\":0.000140125,\"identical\":true,\"preparedSeconds\":0.137791208,\"productionSeconds\":0.138141625,\"referenceSeconds\":8.544344833,\"speedup\":61.85206546542363,\"walkers\":32768}\n",
+    "stderr": ""
+  },
+  {
+    "name": "Isolated setup 96",
+    "command": [
+      "./state/latency/bin/ecdlp-latency-96",
+      "setup"
+    ],
+    "seconds": 11.982370082999992,
+    "exitCode": 0,
+    "stdout": "{\"curveId\":\"ecdlp-96\",\"fixedPreparationSeconds\":0.000174917,\"identical\":true,\"preparedSeconds\":0.171338833,\"productionSeconds\":0.1702255,\"referenceSeconds\":11.60347375,\"speedup\":68.16530866409556,\"walkers\":32768}\n",
+    "stderr": ""
+  },
+  {
+    "name": "Production builds",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "scripts/build.py",
+      "--offline",
+      "--cargo",
+      "cargo"
+    ],
+    "seconds": 25.996727875000005,
+    "exitCode": 0,
+    "stdout": "{\"batch\":1,\"bits\":36,\"checkpointVersion\":2,\"curveB\":\"21\",\"curveId\":\"ecdlp-36\",\"dpBits\":8,\"fieldPrime\":\"ffffffffb\",\"generatorX\":\"2\",\"generatorY\":\"3f3f2025c\",\"group\":256,\"order\":\"ffff911cb\",\"walkers\":256}\n{\"batch\":1,\"bits\":52,\"checkpointVersion\":2,\"curveB\":\"7c\",\"curveId\":\"ecdlp-52\",\"dpBits\":14,\"fieldPrime\":\"fffffffffff53\",\"generatorX\":\"2\",\"generatorY\":\"baa6a51ea47ae\",\"group\":1024,\"order\":\"ffffff93b7551\",\"walkers\":8192}\n{\"batch\":1,\"bits\":64,\"checkpointVersion\":2,\"curveB\":\"93\",\"curveId\":\"ecdlp-64\",\"dpBits\":18,\"fieldPrime\":\"ffffffffffffff43\",\"generatorX\":\"4\",\"generatorY\":\"c8ff979844ad4580\",\"group\":1024,\"order\":\"fffffffff4110c1d\",\"walkers\":32768}\n{\"batch\":1,\"bits\":80,\"checkpointVersion\":2,\"curveB\":\"5\",\"curveId\":\"ecdlp-80\",\"dpBits\":20,\"fieldPrime\":\"ffffffffffffffffffbf\",\"generatorX\":\"7\",\"generatorY\":\"1112b53010172edf2664\",\"group\":1024,\"order\":\"fffffffffe820ef79bab\",\"walkers\":32768}\n{\"batch\":1,\"bits\":96,\"checkpointVersion\":2,\"curveB\":\"49\",\"curveId\":\"ecdlp-96\",\"dpBits\":28,\"fieldPrime\":\"ffffffffffffffffffffffef\",\"generatorX\":\"2\",\"generatorY\":\"6eaad194bd901851b2f6cfaa\",\"group\":1024,\"order\":\"ffffffffffffc9e15e67db59\",\"walkers\":32768}\n",
+    "stderr": "   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\nwarning: method `point` is never used\n   --> src/prepared.rs:131:12\n    |\n101 | impl Window {\n    | ----------- method in this implementation\n...\n131 |     pub fn point(&self, scalar: u128) -> Point {\n    |            ^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `ecdlp` (bin \"ecdlp\") generated 1 warning\n    Finished `release` profile [optimized] target(s) in 5.03s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\nwarning: method `point` is never used\n   --> src/prepared.rs:131:12\n    |\n101 | impl Window {\n    | ----------- method in this implementation\n...\n131 |     pub fn point(&self, scalar: u128) -> Point {\n    |            ^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `ecdlp` (bin \"ecdlp\") generated 1 warning\n    Finished `release` profile [optimized] target(s) in 5.01s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\nwarning: method `point` is never used\n   --> src/prepared.rs:131:12\n    |\n101 | impl Window {\n    | ----------- method in this implementation\n...\n131 |     pub fn point(&self, scalar: u128) -> Point {\n    |            ^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `ecdlp` (bin \"ecdlp\") generated 1 warning\n    Finished `release` profile [optimized] target(s) in 5.03s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\nwarning: method `point` is never used\n   --> src/prepared.rs:131:12\n    |\n101 | impl Window {\n    | ----------- method in this implementation\n...\n131 |     pub fn point(&self, scalar: u128) -> Point {\n    |            ^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `ecdlp` (bin \"ecdlp\") generated 1 warning\n    Finished `release` profile [optimized] target(s) in 5.05s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n   Compiling ecdlp v0.1.0 (/Users/brianstrauch/Documents/ecdlp-metal80)\nwarning: method `point` is never used\n   --> src/prepared.rs:131:12\n    |\n101 | impl Window {\n    | ----------- method in this implementation\n...\n131 |     pub fn point(&self, scalar: u128) -> Point {\n    |            ^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `ecdlp` (bin \"ecdlp\") generated 1 warning\n    Finished `release` profile [optimized] target(s) in 5.06s\nwarning: the following packages contain code that will be rejected by a future version of Rust: block v0.1.6\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n"
+  },
+  {
+    "name": "Python protocol and runner tests",
+    "command": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "seconds": 0.3354485410000052,
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "test_all_curves_sign_verify_and_bind_identity (test_client.ClientTests) ... ok\ntest_atomic_json_replaces_complete_document (test_client.ClientTests) ... ok\ntest_compute_time_api_limits (test_client.ClientTests) ... ok\ntest_lost_response_reconciles_same_signed_payload (test_client.ClientTests) ... ok\ntest_nonce_conflict_saves_fresh_signature_for_retry (test_client.ClientTests) ... ok\ntest_reject_high_s_and_bad_lengths (test_client.ClientTests) ... ok\ntest_reject_public_bundle_with_wrong_compute_time (test_client.ClientTests) ... ok\ntest_reject_unrelated_duplicate_proof (test_client.ClientTests) ... ok\ntest_reject_wrong_secret_target_and_round (test_client.ClientTests) ... ok\ntest_rfc6979_p256_known_nonce (test_client.ClientTests) ... ok\ntest_success_reports_time_and_verifies_public_bundle (test_client.ClientTests) ... ok\ntest_throttle_preserves_pending_submission (test_client.ClientTests) ... ok\ntest_cancelled_round_does_not_recreate_deleted_checkpoint (test_queue.QueueTests) ... ok\ntest_current_96_target_replaces_old_search_and_retains_checkpoint (test_queue.QueueTests) ... ok\ntest_current_targets_fetch_concurrently_but_schedule_in_curve_order (test_queue.QueueTests) ... ok\ntest_idle_wait_wakes_before_drop (test_queue.QueueTests) ... ok\ntest_rollover_polls_old_catalog_then_starts_new_round (test_queue.QueueTests) ... ok\ntest_rollover_skips_remaining_old_tasks (test_queue.QueueTests) ... ok\ntest_smaller_pending_search_defers_96_until_next_pass (test_queue.QueueTests) ... ok\ntest_watcher_prevents_idle_sleep_until_it_stops (test_queue.QueueTests) ... ok\ntest_worker_checkpoints_before_drop_instead_of_waiting_for_full_slice (test_queue.QueueTests) ... ok\ntest_accumulates_invocations_and_rounds_once (test_timing.TimingTests) ... ok\ntest_imported_legacy_or_explicitly_incomplete_work_is_not_reported (test_timing.TimingTests) ... ok\ntest_invalid_durations_do_not_overwrite_active_record (test_timing.TimingTests) ... ok\ntest_runner_resume_excludes_downtime_and_prepares_compute_ms (test_timing.TimingTests) ... ok\ntest_search_time_exposes_partial_accounting (test_timing.TimingTests) ... ok\ntest_unobserved_worker_is_incomplete (test_timing.TimingTests) ... ok\ntest_unrecorded_worker_stays_incomplete_after_resume (test_timing.TimingTests) ... ok\n\n----------------------------------------------------------------------\nRan 28 tests in 0.191s\n\nOK\n"
+  },
+  {
+    "name": "Production GPU validation 36",
+    "command": [
+      "./bin/ecdlp-36",
+      "self-test"
+    ],
+    "seconds": 0.3679128750000018,
+    "exitCode": 0,
+    "stdout": "PASS: 8660 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
+    "stderr": "GPU: Apple M5; group 256; shared bytes 6144\n",
+    "binarySha256": "a4b0b18b69911d12e44d2f41aa08937580546c613763f8e7dda1a34818be886e"
+  },
+  {
+    "name": "Production GPU validation 52",
+    "command": [
+      "./bin/ecdlp-52",
+      "self-test"
+    ],
+    "seconds": 1.555695834000005,
+    "exitCode": 0,
+    "stdout": "PASS: 8784 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n",
+    "binarySha256": "af48970e866c141b27c68a36ef3c8b9fa7ed955faa552de6acb64b9e63fc6eec"
+  },
+  {
+    "name": "Production GPU validation 64",
+    "command": [
+      "./bin/ecdlp-64",
+      "self-test"
+    ],
+    "seconds": 16.066691833000007,
+    "exitCode": 0,
+    "stdout": "PASS: 10068 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n10.0s  9508094471 steps  950.09 M steps/s  35338 distinguished points\n",
+    "binarySha256": "2297fcfc491e4a1695c3d425efded3896afeb08add0cdf4c58295ae9159e28d6"
+  },
+  {
+    "name": "Production GPU validation 80",
+    "command": [
+      "./bin/ecdlp-80",
+      "self-test"
+    ],
+    "seconds": 1.219359582999985,
+    "exitCode": 0,
+    "stdout": "PASS: 16600 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n",
+    "binarySha256": "f070bb8a34d4e963bcd0cf9e66842540121f5f096c9d7f4e2ca99972888b94be"
+  },
+  {
+    "name": "Production GPU validation 96",
+    "command": [
+      "./bin/ecdlp-96",
+      "self-test"
+    ],
+    "seconds": 1.6879354169999772,
+    "exitCode": 0,
+    "stdout": "PASS: 16916 GPU arithmetic cases against independent BigUint calculations\nPASS: CPU/GPU walks, coefficient invariants, exceptional points and dispatch continuity\nPASS: manufactured cycles of lengths 1,2,4,6,8,10,12,14,16 escape from every phase\nPASS: 28-bit distinguished points and saturated age limits\nPASS: full-width scalar recovery from a known collision\nPASS: complete known-secret search and checkpoint round-trip\n",
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\n",
+    "binarySha256": "cd04aa0ceeb0f44d546ed119295645ca0ca0197e8aa1e28cc6f86cd9e06104ed"
+  },
+  {
+    "name": "Production full-width known target 36",
+    "command": [
+      "./bin/ecdlp-36",
+      "solve",
+      "--challenge",
+      "./state/latency/smoke/36/challenge.json",
+      "--checkpoint",
+      "./state/latency/smoke/36/checkpoint.bin",
+      "--output",
+      "./state/latency/smoke/36/solution.json",
+      "--seconds",
+      "45"
+    ],
+    "seconds": 0.0822071249999965,
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "GPU: Apple M5; group 256; shared bytes 6144\nInitializing 256 walks for ecdlp-36 2026-12-07 round 1\nSearching ecdlp-36 2026-12-07 round 1; Ctrl-C checkpoints to ./state/latency/smoke/36/checkpoint.bin\nVerified solution saved to ./state/latency/smoke/36/solution.json\n",
+    "independentlyVerified": true,
+    "searchSeconds": 0.029458834
+  },
+  {
+    "name": "Production full-width known target 52",
+    "command": [
+      "./bin/ecdlp-52",
+      "solve",
+      "--challenge",
+      "./state/latency/smoke/52/challenge.json",
+      "--checkpoint",
+      "./state/latency/smoke/52/checkpoint.bin",
+      "--output",
+      "./state/latency/smoke/52/solution.json",
+      "--seconds",
+      "45"
+    ],
+    "seconds": 0.24169637500000363,
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\nInitializing 8192 walks for ecdlp-52 2026-12-07 round 1\nSearching ecdlp-52 2026-12-07 round 1; Ctrl-C checkpoints to ./state/latency/smoke/52/checkpoint.bin\nVerified solution saved to ./state/latency/smoke/52/solution.json\n",
+    "independentlyVerified": true,
+    "searchSeconds": 0.170106167
+  },
+  {
+    "name": "Production full-width known target 64",
+    "command": [
+      "./bin/ecdlp-64",
+      "solve",
+      "--challenge",
+      "./state/latency/smoke/64/challenge.json",
+      "--checkpoint",
+      "./state/latency/smoke/64/checkpoint.bin",
+      "--output",
+      "./state/latency/smoke/64/solution.json",
+      "--seconds",
+      "45"
+    ],
+    "seconds": 12.806061707999987,
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "GPU: Apple M5; group 1024; shared bytes 24576\nInitializing 32768 walks for ecdlp-64 2026-12-07 round 1\nSearching ecdlp-64 2026-12-07 round 1; Ctrl-C checkpoints to ./state/latency/smoke/64/checkpoint.bin\n10.0s  9516499260 steps  950.83 M steps/s  35262 distinguished points\nVerified solution saved to ./state/latency/smoke/64/solution.json\n",
+    "independentlyVerified": true,
+    "searchSeconds": 12.661137584
+  }
+]

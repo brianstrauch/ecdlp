@@ -1,0 +1,114 @@
+[
+  {
+    "bits": 36,
+    "warm": false,
+    "sample": 0,
+    "startupWallSeconds": 0.21227012499999987,
+    "requestWallSeconds": 0.2130295000000002,
+    "wallSeconds": 0.00060275
+  },
+  {
+    "bits": 36,
+    "warm": false,
+    "sample": 1,
+    "startupWallSeconds": 0.2112480830000001,
+    "requestWallSeconds": 0.21169158300000035,
+    "wallSeconds": 0.000306792
+  },
+  {
+    "bits": 36,
+    "warm": false,
+    "sample": 2,
+    "startupWallSeconds": 0.21645829200000044,
+    "requestWallSeconds": 0.21923941699999983,
+    "wallSeconds": 0.002628792
+  },
+  {
+    "bits": 36,
+    "warm": false,
+    "sample": 3,
+    "startupWallSeconds": 0.21105062500000038,
+    "requestWallSeconds": 0.21241616599999968,
+    "wallSeconds": 0.001218208
+  },
+  {
+    "bits": 36,
+    "warm": false,
+    "sample": 4,
+    "startupWallSeconds": 0.21533941700000003,
+    "requestWallSeconds": 0.21590283299999946,
+    "wallSeconds": 0.000414667
+  },
+  {
+    "bits": 36,
+    "warm": false,
+    "sample": 5,
+    "startupWallSeconds": 0.2138357080000004,
+    "requestWallSeconds": 0.2155541249999997,
+    "wallSeconds": 0.001555916
+  },
+  {
+    "bits": 36,
+    "warm": false,
+    "sample": 6,
+    "startupWallSeconds": 0.21748866700000047,
+    "requestWallSeconds": 0.21951970900000006,
+    "wallSeconds": 0.001880333
+  },
+  {
+    "bits": 36,
+    "warm": true,
+    "sample": 0,
+    "startupWallSeconds": 0.21221212500000064,
+    "requestWallSeconds": 0.21296579200000032,
+    "wallSeconds": 0.000608458
+  },
+  {
+    "bits": 36,
+    "warm": true,
+    "sample": 1,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.00037725000000055076,
+    "wallSeconds": 0.000280625
+  },
+  {
+    "bits": 36,
+    "warm": true,
+    "sample": 2,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.0026234580000004115,
+    "wallSeconds": 0.002546958
+  },
+  {
+    "bits": 36,
+    "warm": true,
+    "sample": 3,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.0011934169999996413,
+    "wallSeconds": 0.00112075
+  },
+  {
+    "bits": 36,
+    "warm": true,
+    "sample": 4,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.0004347080000002279,
+    "wallSeconds": 0.000365583
+  },
+  {
+    "bits": 36,
+    "warm": true,
+    "sample": 5,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.0014399579999997414,
+    "wallSeconds": 0.001374666
+  },
+  {
+    "bits": 36,
+    "warm": true,
+    "sample": 6,
+    "startupWallSeconds": 0.0,
+    "requestWallSeconds": 0.0017819999999995062,
+    "wallSeconds": 0.001711167
+  }
+]

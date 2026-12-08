@@ -38,7 +38,7 @@ pub struct Search {
     pub diagnostics: Diagnostics,
 }
 impl Search {
-    pub fn new(
+    fn empty(
         label: String,
         target: Point,
         generator: Point,
@@ -48,7 +48,7 @@ impl Search {
         dp_bits: u32,
         seed: u64,
     ) -> Self {
-        let mut search = Self {
+        Self {
             version: 2,
             label,
             target,
@@ -63,7 +63,21 @@ impl Search {
             operations: 0,
             elapsed: 0.0,
             diagnostics: Diagnostics::default(),
-        };
+        }
+    }
+    pub fn new(
+        label: String,
+        target: Point,
+        generator: Point,
+        order: u128,
+        curve_b: u128,
+        count: usize,
+        dp_bits: u32,
+        seed: u64,
+    ) -> Self {
+        let mut search = Self::empty(
+            label, target, generator, order, curve_b, count, dp_bits, seed,
+        );
         for _ in 0..128 {
             let step = search.fresh_unfolded();
             search.table.push(step);
@@ -74,15 +88,58 @@ impl Search {
         }
         search
     }
+    pub fn new_prepared(
+        label: String,
+        target: Point,
+        generator: Point,
+        order: u128,
+        curve_b: u128,
+        count: usize,
+        dp_bits: u32,
+        seed: u64,
+    ) -> Self {
+        let mut search = Self::empty(
+            label, target, generator, order, curve_b, count, dp_bits, seed,
+        );
+        let mut generated = search.fresh_batch(count + 128);
+        search.walks = generated
+            .split_off(128)
+            .into_iter()
+            .map(|w| canonical_walk(w, order))
+            .collect();
+        search.table = generated;
+        search
+    }
+    fn fresh_batch(&mut self, count: usize) -> Vec<Walk> {
+        use crate::prepared::Window;
+        let generator = Window::new(self.generator);
+        let target = Window::new(self.target);
+        let mut pairs: Vec<_> = (0..count)
+            .map(|_| (self.rng.scalar(self.order), self.rng.scalar(self.order)))
+            .collect();
+        let mut points = generator.pairs(&target, &pairs);
+        for (pair, point) in pairs.iter_mut().zip(points.iter_mut()) {
+            while point.infinity {
+                *pair = (self.rng.scalar(self.order), self.rng.scalar(self.order));
+                *point = generator.pairs(&target, &[*pair])[0];
+            }
+        }
+        points
+            .into_iter()
+            .zip(pairs)
+            .map(|(p, (a, b))| Walk::new(p, a, b))
+            .collect()
+    }
     pub(crate) fn fresh(&mut self) -> Walk {
         let walk = self.fresh_unfolded();
         canonical_walk(walk, self.order)
     }
     /// Add walkers without changing existing scalar equations or saved points.
     pub fn ensure_walkers(&mut self, count: usize) {
-        while self.walks.len() < count {
-            let walk = self.fresh();
-            self.walks.push(walk);
+        if count > self.walks.len() {
+            let generated = self.fresh_batch(count - self.walks.len());
+            self.walks
+                .extend(generated.into_iter().map(|w| canonical_walk(w, self.order)));
         }
     }
     // Addition-table entries retain both signs; walker states are canonical.
@@ -252,6 +309,20 @@ impl Search {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn prepared_initialization_preserves_seeded_search_state() {
+        let target = G.times(1234567);
+        for seed in [17, 99] {
+            let reference = Search::new("setup".into(), target, G, N, CURVE_B, 32, DP_BITS, seed);
+            let prepared =
+                Search::new_prepared("setup".into(), target, G, N, CURVE_B, 32, DP_BITS, seed);
+            assert_eq!(
+                bincode::serialize(&reference).unwrap(),
+                bincode::serialize(&prepared).unwrap()
+            );
+        }
+    }
 
     #[test]
     fn expanding_a_checkpoint_preserves_its_existing_equations() {

@@ -1,0 +1,3 @@
+GPU: Apple M5; group 1024; shared bytes 24576
+Precompute: 24379 endpoints, 6556714801 operations, 10.0s
+Precompute: 48690 endpoints, 13163787302 operations, 20.0s

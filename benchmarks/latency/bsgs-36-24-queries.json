@@ -1,0 +1,77 @@
+{
+  "command": [
+    "./state/latency/bin/ecdlp-latency-36",
+    "bsgs-bench",
+    "--table",
+    "./state/latency/bsgs-36-24.bin",
+    "--samples",
+    "7",
+    "--seconds",
+    "20"
+  ],
+  "processWallSeconds": 0.24075245800000022,
+  "exitCode": 0,
+  "rows": [
+    {
+      "bytes": 268435456,
+      "event": "loaded",
+      "seconds": 0.213498875
+    },
+    {
+      "curveId": "ecdlp-36",
+      "giantSteps": 3382,
+      "method": "bsgs",
+      "sample": 0,
+      "seconds": 0.002449792,
+      "solved": true
+    },
+    {
+      "curveId": "ecdlp-36",
+      "giantSteps": 2144,
+      "method": "bsgs",
+      "sample": 1,
+      "seconds": 0.001544917,
+      "solved": true
+    },
+    {
+      "curveId": "ecdlp-36",
+      "giantSteps": 3811,
+      "method": "bsgs",
+      "sample": 2,
+      "seconds": 0.002464667,
+      "solved": true
+    },
+    {
+      "curveId": "ecdlp-36",
+      "giantSteps": 3820,
+      "method": "bsgs",
+      "sample": 3,
+      "seconds": 0.002422375,
+      "solved": true
+    },
+    {
+      "curveId": "ecdlp-36",
+      "giantSteps": 3904,
+      "method": "bsgs",
+      "sample": 4,
+      "seconds": 0.002626666,
+      "solved": true
+    },
+    {
+      "curveId": "ecdlp-36",
+      "giantSteps": 2734,
+      "method": "bsgs",
+      "sample": 5,
+      "seconds": 0.001770459,
+      "solved": true
+    },
+    {
+      "curveId": "ecdlp-36",
+      "giantSteps": 2127,
+      "method": "bsgs",
+      "sample": 6,
+      "seconds": 0.001497792,
+      "solved": true
+    }
+  ]
+}
